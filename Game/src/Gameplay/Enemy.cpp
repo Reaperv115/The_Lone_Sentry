@@ -1,13 +1,20 @@
 #include "gepch.h"
 #include "Enemy.h"
 
-static thread_local std::mt19937 rng(std::random_device{}());
+static thread_local std::mt19937 rng([] {
+	std::seed_seq ss{
+		std::random_device{}(),
+		std::random_device{}(),
+		std::random_device{}()
+	};
+	return std::mt19937(ss);
+}());
 
 Gameplay::Enemy::Enemy()
-	: target(0.0f, 0.0f, 0.0f), transform(Transform::Transform())
+	: m_target(0.0f, 0.0f, 0.0f)
 {
-	OnInit();
 }
+
 
 Gameplay::Enemy::~Enemy()
 {
@@ -17,7 +24,7 @@ Gameplay::Enemy::~Enemy()
 void Gameplay::Enemy::OnInit()
 {
 	int posbounds = 6, negbounds = -6;
-	this->transform.scalar = 1.0f;
+	m_transform.m_scalar = 1.0f;
 	std::uniform_int_distribution<int> dist(negbounds, posbounds);
 	int x = dist(rng);
 	int y;
@@ -30,20 +37,36 @@ void Gameplay::Enemy::OnInit()
 		std::uniform_int_distribution<int> dist2(-4, 4);
 		y = dist2(rng);
 	}
-	this->transform.position = glm::vec3(x, y, 0);
-	float dx = this->transform.position.x - this->target.x;
-	float dy = this->transform.position.y - this->target.y;
+	m_transform.m_position = glm::vec3(x, y, 0);
+	float dx = m_transform.m_position.x - m_target.x;
+	float dy = m_transform.m_position.y - m_target.y;
 
-	this->transform.rotationAngle = atan2f(dy, dx) + glm::half_pi<float>();
+	m_transform.m_rotationAngle = atan2f(dy, dx) + glm::half_pi<float>();
+}
+
+void Gameplay::Enemy::OnInit(const glm::vec3& target)
+{
+	m_orbitradius = 6.0f;
+
+	std::uniform_real_distribution<float> dist(0.0f, glm::two_pi<float>());
+	m_orbitangle = dist(rng);
+
+	m_transform.m_position.x = target.x + m_orbitradius * cos(m_orbitangle);
+	m_transform.m_position.y = target.y + m_orbitradius * sin(m_orbitangle);
+
+	float dx = target.x - m_transform.m_position.x;
+	float dy = target.y - m_transform.m_position.y;
+
+	m_transform.m_rotationAngle = atan2f(dy, dx) + glm::half_pi<float>();
 }
 
 void Gameplay::Enemy::OnUpdate(float dt)
 {
-	glm::vec3 direction = glm::normalize(this->target - this->transform.position);
-	this->transform.position += speed * direction * dt;
+	glm::vec3 direction = glm::normalize(m_target - m_transform.m_position);
+	m_transform.m_position += m_speed * direction * dt;
 }
 
 void Gameplay::Enemy::OnRender()
 {
-	Engine::Renderer::DrawTriangle(this->transform.position, this->transform.rotationAngle, this->transform.scalar);
+	Engine::Renderer::DrawTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
 }

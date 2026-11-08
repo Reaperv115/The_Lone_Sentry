@@ -3,7 +3,7 @@
 #include <glm/glm.hpp>
 #include <random>
 #include "Renderer/Renderer.h"
-#include "Transform.h"
+#include "Entity/Entity.h"
 #include "Renderer/Primitives.h"
 
 namespace Gameplay
@@ -18,7 +18,7 @@ namespace Gameplay
 		void OnUpdate(float dt);
 		void OnRender();
 
-		glm::vec3& GetPosition() { return transform.position; }
+		glm::vec3& GetPosition() { return transform.m_position; }
 		Transform::Transform& GetTransform() { return transform; }
 		bool IsOutofBounds() const { return outofBounds; }
 

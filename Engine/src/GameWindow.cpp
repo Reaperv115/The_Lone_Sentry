@@ -49,15 +49,6 @@ void Engine::GameWindow::OnInit(const GameWindowSettings& settings)
 			}
 		});
 
-	/*glfwSetMouseButtonCallback(gfx->GetNativeWindow(), [](GLFWwindow* window, int button, int action, int mods)
-		{
-			auto& callback = *static_cast<EventCallbackFn*>(glfwGetWindowUserPointer(window));
-			switch (action)
-			{
-			case GLFW_PRESS: { MouseButtonPressedEvent event(button); callback(event); break; }
-			case GLFW_RELEASE: { MouseButtonReleasedEvent event(button); callback(event); break; }
-			}
-		});*/
 }
 
 void Engine::GameWindow::OnUpdate()

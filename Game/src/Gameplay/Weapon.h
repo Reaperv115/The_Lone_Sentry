@@ -3,7 +3,7 @@
 #include <glm/gtc/constants.hpp>
 #include "Renderer/Renderer.h"
 #include "Textures/Texture.h"
-#include "Transform.h"
+#include "Entity/Entity.h"
 #include "Renderer/Primitives.h"
 
 namespace Gameplay
@@ -19,17 +19,17 @@ namespace Gameplay
 		void OnInit(const glm::vec3& playerposition, const glm::vec3& target);
 		void OnUpdate(float dt);
 		void OnRender();
-		inline void SetIsActive(bool active) { isActive = active; }
-		inline bool GetIsActive() const { return isActive; }
+		inline void SetIsActive(bool active) { m_isActive = active; }
+		inline bool GetIsActive() const { return m_isActive; }
 
-		glm::vec3& GetPosition() { return transform.position; }
-		Transform::Transform& GetTransform() { return transform; }
+		glm::vec3& GetPosition() { return m_transform.m_position; }
+		Transform::Transform& GetTransform() { return m_transform; }
 
 	private:
-		float speed;
-		bool isActive;
-		glm::vec3 target;
-		glm::vec3 direction;
-		Transform::Transform transform;
+		float m_speed;
+		bool m_isActive;
+		glm::vec3 m_target;
+		glm::vec3 m_direction;
+		Transform::Transform m_transform;
 	};
 }

@@ -23,6 +23,8 @@ namespace Gameplay
 
 		Player& GetPlayer() { return player; }
 
+		void TestDegreeSampling();
+
 	private:
 		GLFWwindow* window;
 		Player player;

@@ -136,6 +136,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="src\Collision\CollisionDetection.h" />
+    <ClInclude Include="src\Entity\Entity.h" />
     <ClInclude Include="src\Events\Event.h" />
     <ClInclude Include="src\Events\KeyEvent.h" />
     <ClInclude Include="src\Events\MouseButtonEvent.h" />
@@ -160,7 +161,7 @@
     <ClInclude Include="src\Renderer\VertexBuffer.h" />
     <ClInclude Include="src\Renderer\VertexBufferLayout.h" />
     <ClInclude Include="src\Textures\Texture.h" />
-    <ClInclude Include="src\Transform.h" />
+    <ClInclude Include="src\Entity\Transform.h" />
     <ClInclude Include="src\Utils\Utilities.h" />
     <ClInclude Include="src\vendor\glm\gtc\constants.hpp" />
     <ClInclude Include="src\vendor\imgui\imgui.h" />

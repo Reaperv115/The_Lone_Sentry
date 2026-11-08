@@ -11,9 +11,9 @@ namespace Engine
 
 		glm::mat4x4 GetModelViewProjectionMatrix(const glm::mat4x4 modelWorldmat);
 	private:
-		float fov2D = 5.0f;
-		glm::mat4x4 viewMatrixM4x4, projectionmatrixM4x4;
-		float aspect = 1920.0f / 1080.0f;
+		float m_fov = 5.0f;
+		glm::mat4x4 m_viewMatrix, m_projectionMatrix;
+		float m_aspect = 1920.0f / 1080.0f;
 	};
 }
 

@@ -13,6 +13,7 @@ Engine::Application::~Application()
 
 void Engine::Application::OnInit()
 {
+
 	gameWindow = CreateUnique<GameWindow>();
 	gameWindow->SetEventCallback(GE_BIND_EVENT_FN(Engine::Application::OnEvent));
 
@@ -24,6 +25,8 @@ void Engine::Application::OnInit()
 	layerStack.PushLayer(std::move(imguiLayer));
 
 	Input::Initialize(gameWindow->GetGFX()->GetNativeWindow());
+
+	
 }
 
 void Engine::Application::Run()

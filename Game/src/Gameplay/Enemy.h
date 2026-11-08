@@ -1,5 +1,5 @@
 #pragma once
-#include "Transform.h"
+#include "Entity/Entity.h"
 #include "glm/glm.hpp"
 #include "Core.h"
 #include <random>
@@ -9,22 +9,24 @@
 
 namespace Gameplay
 {
-	class Enemy : public Primitives::Triangle
+	class Enemy : public Engine::Entity, public Primitives::Triangle
 	{
 	public:
 		Enemy();
 		~Enemy();
 
-		void OnInit();
-		void OnUpdate(float dt);
-		void OnRender();
+		void OnInit() override;
+		void OnInit(const glm::vec3& target);
+		void OnUpdate(float dt) override;
+		void OnRender() override;
 
-		Transform::Transform& GetTransform() { return transform; }
-		glm::vec3& GetPosition() { return transform.position; }
+		Transform::Transform& GetTransform() { return m_transform; }
+		glm::vec3& GetPosition() { return m_transform.m_position; }
 	private:
-		float speed = 0.5f;
-		glm::vec3 target;
-		float angle;
-		Transform::Transform transform;
+		float m_speed = 0.5f;
+		glm::vec3 m_target;
+		float m_orbitradius;
+		float m_orbitangle;
+		Transform::Transform m_transform;
 	};
 }

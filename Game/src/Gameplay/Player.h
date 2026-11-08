@@ -1,5 +1,5 @@
 #pragma once
-#include "Transform.h"
+#include "Entity/Entity.h"
 #include "Input/Input.h"
 #include "Utils/Utilities.h"
 #include "glm/gtc/constants.hpp"
@@ -24,7 +24,7 @@ namespace Gameplay
 
 		inline bool IsShotLoaded() const { return shotLoaded; }
 		const inline Transform::Transform& GetTransform() const { return transform; }
-		const inline glm::vec3& GetPosition() const { return transform.position; }
+		const inline glm::vec3& GetPosition() const { return transform.m_position; }
 		const inline Loadout& GetLoadout() const { return loadout; }
 		inline Loadout& GetLoadout() { return loadout; }
 

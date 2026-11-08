@@ -17,25 +17,25 @@ Gameplay::AmmoCache::~AmmoCache()
 
 void Gameplay::AmmoCache::OnInit()
 {
-	this->transform.scalar = 1.0f;
+	transform.m_scalar = 1.0f;
 	std::uniform_int_distribution<int> dist(negbounds, posbounds);
 
 
-	this->transform.position = glm::vec3(negbounds, dist(rng), 0.0f);
+	transform.m_position = glm::vec3(negbounds, dist(rng), 0.0f);
 
-	this->direction = glm::vec3(1.0f, 0.0f, 0.0f);
+	direction = glm::vec3(1.0f, 0.0f, 0.0f);
 }
 
 void Gameplay::AmmoCache::OnUpdate(float dt)
 {
-	this->transform.position += direction * dt * speed;
+	transform.m_position += direction * dt * speed;
 	
-	if (this->transform.position.x > posbounds)
+	if (transform.m_position.x > posbounds)
 		outofBounds = true;
 }
 
 void Gameplay::AmmoCache::OnRender()
 {
-	Engine::Renderer::DrawSquare(this->transform.position, 0.0f, this->transform.scalar);
+	Engine::Renderer::DrawSquare(transform.m_position, 0.0f, transform.m_scalar);
 }
 

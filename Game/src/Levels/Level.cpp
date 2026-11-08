@@ -1,6 +1,15 @@
 #include "gepch.h"
 #include "Level.h"
 
+static thread_local std::mt19937 rng([] {
+	std::seed_seq ss{
+		std::random_device{}(),
+		std::random_device{}(),
+		std::random_device{}()
+	};
+	return std::mt19937(ss);
+	}());
+
 Gameplay::Level::Level()
 	:enemyspawnTimer(enemyspawntimerMax), ammocacheTimer(3.0f)
 {
@@ -18,8 +27,12 @@ void Gameplay::Level::OnInit(GLFWwindow* window)
 	player.OnInit();
 	player.GetLoadout().OnInit();
 
-	enemies.push_back(Engine::CreateUnique<Enemy>());
+	auto enemy = Engine::CreateUnique<Enemy>();
+	enemy->OnInit(player.GetPosition());
+	enemies.push_back(std::move(enemy));
 	ammoCache = Engine::CreateUnique<AmmoCache>();
+
+	TestDegreeSampling();
 }
 
 void Gameplay::Level::OnUpdate(float dt)
@@ -42,11 +55,15 @@ void Gameplay::Level::OnUpdate(float dt)
 
 	if (enemyspawnTimer <= 0.0f)
 	{
-		enemies.push_back(Engine::CreateUnique<Enemy>());
+		auto enemy = Engine::CreateUnique<Enemy>();
+		enemy->OnInit(player.GetPosition());
+		enemies.push_back(std::move(enemy));
 		enemyspawnTimer = enemyspawntimerMax;
 	}
 	else
+	{
 		enemyspawnTimer -= dt;
+	}
 
 	if (ammocacheTimer <= 0.0f)
 	{
@@ -72,8 +89,8 @@ void Gameplay::Level::OnUpdate(float dt)
 	// check for collisions between player and enemies
 	for (auto it = enemies.begin(); it != enemies.end();)
 	{
-		float playerradius = player.GetRadius() * player.GetTransform().scalar;
-		float enemyradius = (*it)->GetRadius() * (*it)->GetTransform().scalar;
+		float playerradius = player.GetRadius() * player.GetTransform().m_scalar;
+		float enemyradius = (*it)->GetRadius() * (*it)->GetTransform().m_scalar;
 		if (Engine::CollisionDetection::CheckCollision(
 			player.GetPosition(),
 			(*it)->GetPosition(),
@@ -97,8 +114,8 @@ void Gameplay::Level::OnUpdate(float dt)
 		{
 			for (auto enemyIt = enemies.begin(); enemyIt != enemies.end();)
 			{
-				float powershotradius = powershot->GetRadius() * powershot->GetTransform().scalar;
-				float enemyradius = (*enemyIt)->GetRadius() * (*enemyIt)->GetTransform().scalar;
+				float powershotradius = powershot->GetRadius() * powershot->GetTransform().m_scalar;
+				float enemyradius = (*enemyIt)->GetRadius() * (*enemyIt)->GetTransform().m_scalar;
 				if (Engine::CollisionDetection::CheckCollision(
 					powershot->GetPosition(),
 					(*enemyIt)->GetPosition(),
@@ -121,8 +138,8 @@ void Gameplay::Level::OnUpdate(float dt)
 		{
 			if (!ammoCache->IsOutofBounds())
 			{
-				float weaponradius = powershot->GetRadius() * powershot->GetTransform().scalar;
-				float ammocacheradius = ammoCache->GetRadius() * ammoCache->GetTransform().scalar;
+				float weaponradius = powershot->GetRadius() * powershot->GetTransform().m_scalar;
+				float ammocacheradius = ammoCache->GetRadius() * ammoCache->GetTransform().m_scalar;
 				if (Engine::CollisionDetection::CheckCollision(powershot->GetPosition(),
 					ammoCache->GetPosition(),
 					weaponradius,
@@ -145,8 +162,8 @@ void Gameplay::Level::OnUpdate(float dt)
 		{
 			if ((*weaponit)->GetIsActive())
 			{
-				float weaponradius = (*weaponit)->GetRadius() * (*weaponit)->GetTransform().scalar;
-				float enemyradius = (*enemyit)->GetRadius() * (*enemyit)->GetTransform().scalar;
+				float weaponradius = (*weaponit)->GetRadius() * (*weaponit)->GetTransform().m_scalar;
+				float enemyradius = (*enemyit)->GetRadius() * (*enemyit)->GetTransform().m_scalar;
 				if (Engine::CollisionDetection::CheckCollision(
 					(*weaponit)->GetPosition(),
 					(*enemyit)->GetPosition(),
@@ -174,8 +191,8 @@ void Gameplay::Level::OnUpdate(float dt)
 		{
 			if (!ammoCache->IsOutofBounds())
 			{
-				float weaponradius = (*weaponit)->GetRadius() * (*weaponit)->GetTransform().scalar;
-				float ammocacheradius = ammoCache->GetRadius() * ammoCache->GetTransform().scalar;
+				float weaponradius = (*weaponit)->GetRadius() * (*weaponit)->GetTransform().m_scalar;
+				float ammocacheradius = ammoCache->GetRadius() * ammoCache->GetTransform().m_scalar;
 				if (Engine::CollisionDetection::CheckCollision((*weaponit)->GetPosition(),
 					ammoCache->GetPosition(),
 					weaponradius,
@@ -206,4 +223,20 @@ void Gameplay::Level::OnRender()
 		ammoCache->OnRender();
 	for (auto& enemy : enemies)
 		enemy->OnRender();
+}
+
+void Gameplay::Level::TestDegreeSampling()
+{
+	std::map<int, int> histogram;
+	std::uniform_real_distribution<float> dist(0.0f, glm::two_pi<float>());
+	for (int i = 0; i < 10000; ++i)
+	{
+		float angle = dist(rng);
+		int degree = static_cast<int>(glm::degrees(angle));
+		histogram[degree]++;
+	}
+	for (auto& p : histogram)
+	{
+		std::println("Degree: {}, Count: {}", p.first, p.second);
+	}
 }
