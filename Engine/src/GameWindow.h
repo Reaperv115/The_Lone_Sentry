@@ -1,46 +1,25 @@
 #pragma once
-#include "Core.h"
-#include "Graphics/Graphics.h"
-#include "Graphics/OpenGLContext.h"
-#include <functional>
-#include "Events/Event.h"
-#include "Events/WindowEvent.h"
-#include "Events/KeyEvent.h"
-#include "Events/MouseButtonEvent.h"
-#include "Renderer/Renderer.h"
-#include "Input/Input.h"
-
 
 namespace Engine
 {
-	struct GameWindowSettings
+	struct WindowProperties
 	{
-		float width = 1920;
-		float height = 1080;
-		std::string title = "Game Window";
+		const std::string m_windowtitle = "Game Engine";
+		const float m_width = 1920.0f;
+		const float m_height = 1080.0f;
 	};
-
-	using EventCallbackFn = std::function<void(Event&)>;
 
 	class GameWindow
 	{
 	public:
-		GameWindow(const GameWindowSettings& settings = GameWindowSettings());
-		virtual ~GameWindow() = default;
+		GameWindow();
+		~GameWindow();
+		void OnInit();
+		void OnUpdate(float dt);
 
-		Unique<GameWindow> CreateGameWindow(const GameWindowSettings& settings = GameWindowSettings());
-		inline Unique<Graphics>& GetGFX() { return gfx; }
-
-		void OnInit(const GameWindowSettings& settings);
-		void OnUpdate();
-		void SetEventCallback(const EventCallbackFn& callback) { eventcallback = callback; }
-
-		
+		GLFWwindow* GetNativeWindow() const { return m_window; }
 
 	private:
-		Unique<Graphics> gfx;
-		Unique<Renderer> renderer;
-		EventCallbackFn eventcallback;
+		static GLFWwindow* m_window;
 	};
 }
-

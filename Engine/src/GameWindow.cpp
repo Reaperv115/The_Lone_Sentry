@@ -1,61 +1,24 @@
 #include "gepch.h"
 #include "GameWindow.h"
 
-Engine::GameWindow::GameWindow(const GameWindowSettings& settings /*= GameWindowSettings()*/)
+Engine::GameWindow::GameWindow()
 {
-	OnInit(settings);
-}
-
-Engine::Unique<Engine::GameWindow> Engine::GameWindow::CreateGameWindow(const GameWindowSettings& settings /*= GameWindowSettings()*/)
-{
-	return CreateUnique<GameWindow>(settings);
-}
-
-void Engine::GameWindow::OnInit(const GameWindowSettings& settings)
-{
-	gfx = CreateUnique<Graphics>(settings.width, settings.height, "Game Engine");
-	gfx->InitializeGraphics();
-
-    Renderer::Init();
-
-	glfwSetWindowUserPointer(gfx->GetNativeWindow(), &eventcallback);
-	glfwSetInputMode(gfx->GetNativeWindow(), GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
-
-	glfwSetWindowCloseCallback(gfx->GetNativeWindow(), [](GLFWwindow* window)
-		{
-			auto& callback = *static_cast<EventCallbackFn*>(glfwGetWindowUserPointer(window));
-			WindowCloseEvent event;
-			callback(event);
-		});
-	glfwSetWindowSizeCallback(gfx->GetNativeWindow(), [](GLFWwindow* window, int width, int height)
-		{
-			auto& callback = *static_cast<EventCallbackFn*>(glfwGetWindowUserPointer(window));
-			WindowResizeEvent event(width, height);
-			callback(event);
-		});
-	
-
-	glfwSetWindowFocusCallback(gfx->GetNativeWindow(), [](GLFWwindow* w, int focused)
-		{
-			if (focused)
-			{
-				glfwSetInputMode(w, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-				if (glfwRawMouseMotionSupported()) glfwSetInputMode(w, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
-			}
-			else
-			{
-				glfwSetInputMode(w, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
-				if (glfwRawMouseMotionSupported()) glfwSetInputMode(w, GLFW_RAW_MOUSE_MOTION, GLFW_FALSE);
-			}
-		});
 
 }
 
-void Engine::GameWindow::OnUpdate()
+Engine::GameWindow::~GameWindow()
 {
-	Input::OnUpdate();
-	glfwPollEvents();
-	gfx->SwapBuffers();
+
 }
 
+void Engine::GameWindow::OnInit()
+{
 
+}
+
+void Engine::GameWindow::OnUpdate(float dt)
+{
+
+}
+
+GLFWwindow* Engine::GameWindow::m_window = nullptr;

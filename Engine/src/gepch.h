@@ -1,11 +1,7 @@
 #pragma once
-#include <Windows.h>
-#include <Windowsx.h>
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
 #include <iostream>
-#include <string>
+#define GLFW_INCLUDE_VULKAN
+#include <GLFW/glfw3.h>
 #include <print>
 #include <vector>
-#include <array>
-#include <map>
+#include <string>
