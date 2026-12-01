@@ -3,6 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="App/App.vcxproj" Id="5699019a-6edd-4642-a3ef-b50b0fe58d96" />
-  <Project Path="Engine/Engine.vcxproj" Id="505146e4-1cfb-4108-b314-b30d2c5f0b09" />
+  <Project Path="Engine/Engine.vcxproj" Id="ad412bfd-2903-4acb-9357-9e11e56a434e" />
+  <Project Path="Game/Game.vcxproj" Id="f2863553-002a-4149-91ed-028734ba3ae1" />
 </Solution>

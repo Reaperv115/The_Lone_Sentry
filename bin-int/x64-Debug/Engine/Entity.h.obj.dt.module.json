@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Entity.obj",
+            "outputs": [
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Entity.h.obj.dt.module.json",
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Entity.h.obj.dt.d.json",
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Engine.pch"
+            ],
+            "requires": []
+        }
+    ]
+}

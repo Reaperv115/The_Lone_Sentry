@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Game\\GameLayer.obj",
+            "outputs": [
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Game\\GameLayer.cpp.obj.dt.module.json",
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Game\\GameLayer.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
