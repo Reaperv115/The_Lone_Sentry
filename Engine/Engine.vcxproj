@@ -142,6 +142,9 @@
     <ClInclude Include="src\Events\KeyEvent.h" />
     <ClInclude Include="src\Events\MouseButtonEvent.h" />
     <ClInclude Include="src\Events\WindowEvent.h" />
+    <ClInclude Include="src\GameWindowSettings.h" />
+    <ClInclude Include="src\Graphics\GraphicsBackend.h" />
+    <ClInclude Include="src\Graphics\VulkanBackend.h" />
     <ClInclude Include="src\Input\Input.h" />
     <ClInclude Include="src\Renderer\ConstantBuffer.h" />
     <ClInclude Include="src\Shaders\Shader.h" />
@@ -153,7 +156,7 @@
     <ClInclude Include="src\Layers\LayerStack.h" />
     <ClInclude Include="src\Layers\Layer.h" />
     <ClInclude Include="src\Graphics\OpenGLContext.h" />
-    <ClInclude Include="src\Graphics\Graphics.h" />
+    <ClInclude Include="src\Graphics\OpenGLBackend.h" />
     <ClInclude Include="src\Core.h" />
     <ClInclude Include="src\ErrorLogging.h" />
     <ClInclude Include="src\GameWindow.h" />
@@ -171,6 +174,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Background\Background.cpp" />
+    <ClCompile Include="src\Graphics\GraphicsBackend.cpp" />
+    <ClCompile Include="src\Graphics\VulkanBackend.cpp" />
     <ClCompile Include="src\Input\Input.cpp" />
     <ClCompile Include="src\Renderer\ConstantBuffer.cpp" />
     <ClCompile Include="src\Shaders\Shader.cpp" />
@@ -182,7 +187,7 @@
     <ClCompile Include="src\Layers\LayerStack.cpp" />
     <ClCompile Include="src\Layers\Layer.cpp" />
     <ClCompile Include="src\Graphics\OpenGLContext.cpp" />
-    <ClCompile Include="src\Graphics\Graphics.cpp" />
+    <ClCompile Include="src\Graphics\OpenGLBackend.cpp" />
     <ClCompile Include="src\ErrorLogging.cpp" />
     <ClCompile Include="src\GameWindow.cpp" />
     <ClCompile Include="src\gepch.cpp">

@@ -6,18 +6,18 @@ Engine::GameWindow::GameWindow()
 }
 
 
-void Engine::GameWindow::OnInit(const GameWindowSettings& settings)
+void Engine::GameWindow::OnInit()
 {
 
-	glfwSetWindowUserPointer(Graphics::GetNativeWindow(), &eventcallback);
+	glfwSetWindowUserPointer(Graphics::OpenGLContext::GetNativeWindow(), &eventcallback);
 
-	glfwSetWindowCloseCallback(Graphics::GetNativeWindow(), [](GLFWwindow* window)
+	glfwSetWindowCloseCallback(Graphics::OpenGLContext::GetNativeWindow(), [](GLFWwindow* window)
 		{
 			auto& callback = *static_cast<EventCallbackFn*>(glfwGetWindowUserPointer(window));
 			WindowCloseEvent event;
 			callback(event);
 		});
-	glfwSetWindowSizeCallback(Graphics::GetNativeWindow(), [](GLFWwindow* window, int width, int height)
+	glfwSetWindowSizeCallback(Graphics::OpenGLContext::GetNativeWindow(), [](GLFWwindow* window, int width, int height)
 		{
 			auto& callback = *static_cast<EventCallbackFn*>(glfwGetWindowUserPointer(window));
 			WindowResizeEvent event(width, height);
@@ -32,7 +32,6 @@ void Engine::GameWindow::OnUpdate()
 {
 	Input::OnUpdate();
 	glfwPollEvents();
-	OpenGLContext::SwapBuffers();
 }
 
 

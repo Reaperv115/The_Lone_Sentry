@@ -2,18 +2,19 @@
 #include "OpenGLContext.h"
 
 
-bool Engine::OpenGLContext::OnInit(GLFWwindow* m_windowhandle)
+bool Graphics::OpenGLContext::OnInit(GLFWwindow* windowhandle)
 {
-	if (!m_windowhandle)
+	if (!windowhandle)
 	{
 		std::println("Window handle is null");
 		return false;
 	}
+	else
+		m_window = windowhandle;
 
-	OpenGLContext::m_windowhandle = m_windowhandle;
-	glfwMakeContextCurrent(m_windowhandle);
+	glfwMakeContextCurrent(m_window);
 
-	if (glfwGetCurrentContext() != m_windowhandle)
+	if (glfwGetCurrentContext() != m_window)
 	{
 		std::println("Failed to make context current");
 		return false;
@@ -27,9 +28,4 @@ bool Engine::OpenGLContext::OnInit(GLFWwindow* m_windowhandle)
 	return true;
 }
 
-void Engine::OpenGLContext::SwapBuffers()
-{
-	glfwSwapBuffers(m_windowhandle);
-}
-
-GLFWwindow* Engine::OpenGLContext::m_windowhandle = nullptr;
+GLFWwindow* Graphics::OpenGLContext::m_window;

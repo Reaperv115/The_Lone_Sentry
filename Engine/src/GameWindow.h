@@ -1,6 +1,5 @@
 #pragma once
 #include "Core.h"
-#include "Graphics/Graphics.h"
 #include "Graphics/OpenGLContext.h"
 #include <functional>
 #include "Events/Event.h"
@@ -13,12 +12,7 @@
 
 namespace Engine
 {
-	struct GameWindowSettings
-	{
-		float width = 1920;
-		float height = 1080;
-		std::string title = "Game Window";
-	};
+	
 
 	using EventCallbackFn = std::function<void(Event&)>;
 
@@ -28,17 +22,15 @@ namespace Engine
 		GameWindow();
 		virtual ~GameWindow() = default;
 
-		inline Unique<Graphics>& GetGFX() { return gfx; }
-
-		void OnInit(const GameWindowSettings& settings);
+		void OnInit();
 		void OnUpdate();
 		void SetEventCallback(const EventCallbackFn& callback) { eventcallback = callback; }
 
 		
 
 	private:
-		Unique<Graphics> gfx;
 		EventCallbackFn eventcallback;
+		static GLFWwindow* m_window;
 	};
 }
 

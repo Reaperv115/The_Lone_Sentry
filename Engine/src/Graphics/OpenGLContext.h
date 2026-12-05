@@ -2,20 +2,19 @@
 
 struct GLFWwindow;
 
-namespace Engine
+namespace Graphics
 {
 	class OpenGLContext
 	{
 	public:
 		OpenGLContext() = default;
 
-		static bool OnInit(GLFWwindow* m_windowhandle);
-		static void SwapBuffers();
-		static inline GLFWwindow* GetNativeWindow() { return m_windowhandle; }
+		static bool OnInit(GLFWwindow* windowhandle);
+		static GLFWwindow* GetNativeWindow() { return m_window; }
 
-		
 	private:
-		static GLFWwindow* m_windowhandle;
+		static GLFWwindow* m_window;
+
 	};
 }
 

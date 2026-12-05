@@ -2,7 +2,7 @@
 #include "Application.h"
 
 Engine::Application::Application()
-	: m_isRunning(true)
+	: m_isRunning(true), m_graphicsbackend(nullptr), m_gamewindow(nullptr), api(Graphics::RendererAPI::OpenGL)
 {
 	
 }
@@ -12,35 +12,43 @@ Engine::Application::~Application()
 
 }
 
-void Engine::Application::OnInit(const GameWindowSettings& settings)
+void Engine::Application::OnInit(const Engine::GameWindowSettings& settings)
 {
-	// Initialize graphics system. Important to do this before creating the game window, 
-	// as the game window relies on the graphics system being initialized and validating window handle.
-	m_graphics = CreateUnique<Graphics>(settings.width, settings.height, settings.title);
-	if (!m_graphics->OnInit())
+	if (api == Graphics::RendererAPI::Vulkan)
+		if (!glfwVulkanSupported())
+		{
+			std::println("Vulkan not supported");
+			api = Graphics::RendererAPI::OpenGL;
+		}
+
+	if (api == Graphics::RendererAPI::OpenGL)
 	{
-		std::println("Failed to init graphics");
-		return;
+
+		m_graphicsbackend = CreateUnique<Graphics::OpenGLBackend>();
+		if (!m_graphicsbackend->Initialize(settings))
+		{
+			std::println("Failed to init graphics");
+			return;
+		}
 	}
 
-	//m_graphics->CreateVulkanInstance();
 
 	// Initialize the game window
 	m_gamewindow = CreateUnique<GameWindow>();
-	m_gamewindow->OnInit(settings);
 	m_gamewindow->SetEventCallback(GE_BIND_EVENT_FN(Engine::Application::OnEvent));
+	m_gamewindow->OnInit();
 
 	
 
-	auto gameLayer = CreateUnique<Gameplay::GameLayer>(Graphics::GetNativeWindow());
+	auto gameLayer = CreateUnique<Gameplay::GameLayer>(Graphics::OpenGLBackend::GetNativeWindow());
 	Gameplay::GameLayer* gamelayer = gameLayer.get();
 	m_layerstack.PushLayer(std::move(gameLayer));
 
-	auto imguiLayer = CreateUnique<Gameplay::ImGuiLayer>(Graphics::GetNativeWindow(), gamelayer->GetLevel());
+	auto imguiLayer = CreateUnique<Gameplay::ImGuiLayer>(Graphics::OpenGLBackend::GetNativeWindow(), gamelayer->GetLevel());
 	m_layerstack.PushLayer(std::move(imguiLayer));
 
 	m_camera = Camera();
-	Input::Initialize(Graphics::GetNativeWindow());
+	Input::Initialize(Graphics::OpenGLBackend::GetNativeWindow());
 	Renderer::OnInit();
 	
 }
@@ -50,13 +58,15 @@ void Engine::Application::Run()
 	float lasttime = (float)glfwGetTime();
 
 	// Main application loop
-	while (m_isRunning && !m_gamewindow->GetGFX()->ShouldWindowClose())
+	while (m_isRunning && !m_graphicsbackend->ShouldWindowClose())
 	{
 		float currentTime = (float)glfwGetTime();
 		float deltatime = currentTime - lasttime;
 		lasttime = currentTime;
 
-		ClearBuffer();
+		m_gamewindow->OnUpdate();
+
+		m_graphicsbackend->BeginFrame();
 
 		// Update and render layers
 		for (auto& layer : m_layerstack)
@@ -65,8 +75,8 @@ void Engine::Application::Run()
 			layer->OnRender();
 		}
 
-		// Update the game window
-		m_gamewindow->OnUpdate();
+		// Present frame
+		m_graphicsbackend->EndFrame();
 	}
 }
 

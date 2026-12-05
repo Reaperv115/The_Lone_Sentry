@@ -3,11 +3,11 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "C:\\Users\\rjs57\\OneDrive\\Desktop\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Application.obj",
+            "primary-output": "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Application.obj",
             "outputs": [
-                "C:\\Users\\rjs57\\OneDrive\\Desktop\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Application.h.obj.dt.module.json",
-                "C:\\Users\\rjs57\\OneDrive\\Desktop\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Application.h.obj.dt.d.json",
-                "C:\\Users\\rjs57\\OneDrive\\Desktop\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Engine.pch"
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Application.h.obj.dt.module.json",
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Application.h.obj.dt.d.json",
+                "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\Engine.pch"
             ],
             "requires": []
         }
