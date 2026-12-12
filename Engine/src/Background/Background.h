@@ -1,14 +1,13 @@
 #pragma once
 #include <string>
 #include "Textures/Texture.h"
-#include "Renderer/VertexBuffer.h"
-#include "Renderer/VertexArray.h"
-#include "Renderer/IndexBuffer.h"
-#include "Renderer/Primitives.h"
-#include "Renderer/VertexBufferLayout.h"
-#include "Renderer/ConstantBuffer.h"
+#include "../Buffers/VertexBuffer.h"
+#include "../Buffers/VertexArray.h"
+#include "../Buffers/IndexBuffer.h"
+#include "../Entity/Primitives.h"
+#include "../Buffers/VertexBufferLayout.h"
+#include "../Buffers/ConstantBuffer.h"
 #include "Shaders/Shader.h"
-#include "Renderer/Renderer.h"
 
 namespace Engine
 {

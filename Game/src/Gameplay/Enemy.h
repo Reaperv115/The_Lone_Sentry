@@ -4,8 +4,7 @@
 #include "Core.h"
 #include <random>
 #include "glm/gtc/constants.hpp"
-#include "Renderer/Renderer.h"
-#include"Renderer/Primitives.h"
+#include"Entity/Primitives.h"
 
 namespace Gameplay
 {

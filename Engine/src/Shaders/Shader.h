@@ -27,6 +27,9 @@ namespace Engine
 		static std::string ReadFile(const std::string& filepath);
 		int GetUniformLocation(const std::string& name);
 
+		inline void SetName(const std::string& name) { m_name = name; }
+		inline const std::string& GetName() const { return m_name; }
+
 		template<typename T>
 		void SetUniform(const std::string& name, const T& value);
 
@@ -40,6 +43,7 @@ namespace Engine
 		unsigned int _id;
 		unsigned int geomid;
 		std::unordered_map<std::string, int> uniformlocationCache;
+		std::string m_name;
 	};
 }
 

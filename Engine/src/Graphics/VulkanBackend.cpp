@@ -1,7 +1,7 @@
 #include "gepch.h"
 #include "VulkanBackend.h"
 
-bool Graphics::VulkanBackend::Initialize(const Engine::GameWindowSettings& windowsettings)
+bool Graphics::VulkanBackend::OnInitialize(const Engine::GameWindowSettings& windowsettings)
 {
 	return true;
 }

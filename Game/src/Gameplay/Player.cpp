@@ -69,6 +69,6 @@ void Gameplay::Player::OnUpdate(float dt)
 
 void Gameplay::Player::OnRender()
 {
-	Engine::Renderer::DrawTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
+	Renderer::RendererFrontend::DrawTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
 	loadout.OnRender();
 }

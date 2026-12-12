@@ -68,5 +68,4 @@ void Gameplay::Enemy::OnUpdate(float dt)
 
 void Gameplay::Enemy::OnRender()
 {
-	Engine::Renderer::DrawTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
 }

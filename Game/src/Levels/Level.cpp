@@ -218,14 +218,16 @@ void Gameplay::Level::OnUpdate(float dt)
 
 void Gameplay::Level::OnRender()
 {
-	m_background.OnRender();
 	m_player.OnRender();
+
+
+	/*m_background.OnRender();
 	for (auto& normalshot : m_player.GetLoadout().GetNormalShots())
 		if (normalshot->GetIsActive())
 			normalshot->OnRender();
 	for (auto& powerrshot : m_player.GetLoadout().GetPowerShots())
 		if (powerrshot->GetIsActive())
-			powerrshot->OnRender();
+			powerrshot->OnRender();*/
 	/*if (m_ammoCache)
 		m_ammoCache->OnRender();
 	for (auto& enemy : m_enemies)

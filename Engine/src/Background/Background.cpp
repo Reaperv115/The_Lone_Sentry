@@ -57,7 +57,6 @@ void Engine::Background::OnUpdate(float dt)
 
 void Engine::Background::OnRender()
 {
-	Renderer::DrawBackgroundSquare(*m_shader, *m_texture, *m_constantbuffer);
 }
 
 void Engine::Background::BindUniformBlock(const unsigned int shaderid, const std::string& blockname, const unsigned int bindingslot)

@@ -1,8 +1,8 @@
 #pragma once
-#include "VertexArray.h"
-#include "VertexBuffer.h"
-#include "IndexBuffer.h"
-#include "VertexBufferLayout.h"
+#include "../Buffers/VertexArray.h"
+#include "../Buffers/VertexBuffer.h"
+#include "../Buffers/IndexBuffer.h"
+#include "../Buffers/VertexBufferLayout.h"
 #include "glm/glm.hpp"
 #include "Core.h"
 #include "Shaders/Shader.h"
@@ -28,7 +28,7 @@ namespace Primitives
 
 	struct Triangle
 	{
-
+		Triangle(){}
 		//Engine::Unique<Engine::VertexArray> va;
 		Engine::Unique<Engine::VertexBuffer> vb;
 		Engine::Unique<Engine::IndexBuffer> ib;

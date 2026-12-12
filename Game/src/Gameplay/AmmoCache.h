@@ -2,9 +2,8 @@
 #include "Core.h"
 #include <glm/glm.hpp>
 #include <random>
-#include "Renderer/Renderer.h"
 #include "Entity/Entity.h"
-#include "Renderer/Primitives.h"
+#include "Entity/Primitives.h"
 
 namespace Gameplay
 {

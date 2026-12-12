@@ -1,10 +1,9 @@
 #pragma once
 #include "glm/glm.hpp"
 #include <glm/gtc/constants.hpp>
-#include "Renderer/Renderer.h"
 #include "Textures/Texture.h"
 #include "Entity/Entity.h"
-#include "Renderer/Primitives.h"
+#include "Entity/Primitives.h"
 
 namespace Gameplay
 

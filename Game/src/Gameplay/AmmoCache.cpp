@@ -36,6 +36,5 @@ void Gameplay::AmmoCache::OnUpdate(float dt)
 
 void Gameplay::AmmoCache::OnRender()
 {
-	Engine::Renderer::DrawSquare(transform.m_position, 0.0f, transform.m_scalar);
 }
 

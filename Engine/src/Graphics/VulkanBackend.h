@@ -8,7 +8,7 @@ namespace Graphics
 	class VulkanBackend : public Graphics::GraphicsBackend
 	{
 	public:
-		bool Initialize(const Engine::GameWindowSettings& windowsettings) override;
+		bool OnInitialize(const Engine::GameWindowSettings& windowsettings) override;
 		FrameStatus BeginFrame() override;
 		virtual bool EndFrame() override;
 		//void SetAPIFlags();

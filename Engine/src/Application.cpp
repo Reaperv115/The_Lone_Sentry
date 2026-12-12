@@ -25,13 +25,19 @@ void Engine::Application::OnInit(const Engine::GameWindowSettings& settings)
 	{
 
 		m_graphicsbackend = CreateUnique<Graphics::OpenGLBackend>();
-		if (!m_graphicsbackend->Initialize(settings))
+		if (!m_graphicsbackend->OnInitialize(settings))
 		{
 			std::println("Failed to init graphics");
 			return;
 		}
+
 	}
 
+	m_graphicsrendererbackend = CreateUnique<Renderer::OpenGLRendererBackend>();
+	m_graphicsrendererbackend->OnInitialize();
+
+	m_rendererfrontend = CreateUnique<Renderer::RendererFrontend>();
+	m_rendererfrontend->OnInitialize();
 
 	// Initialize the game window
 	m_gamewindow = CreateUnique<GameWindow>();
@@ -49,7 +55,6 @@ void Engine::Application::OnInit(const Engine::GameWindowSettings& settings)
 
 	m_camera = Camera();
 	Input::Initialize(Graphics::OpenGLBackend::GetNativeWindow());
-	Renderer::OnInit();
 	
 }
 
@@ -60,12 +65,15 @@ void Engine::Application::Run()
 	// Main application loop
 	while (m_isRunning && !m_graphicsbackend->ShouldWindowClose())
 	{
+		// calculate delta time
 		float currentTime = (float)glfwGetTime();
 		float deltatime = currentTime - lasttime;
 		lasttime = currentTime;
 
+		// update window and input
 		m_gamewindow->OnUpdate();
 
+		// clear window and begin new frame
 		m_graphicsbackend->BeginFrame();
 
 		// Update and render layers

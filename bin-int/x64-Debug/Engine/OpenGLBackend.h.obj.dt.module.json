@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\OpenGLBackend.obj",
+            "primary-output": "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\OpenGLBackend.h.obj.dt.obj",
             "outputs": [
                 "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\OpenGLBackend.h.obj.dt.module.json",
                 "C:\\Dev\\Game_Engine\\bin-int\\x64-Debug\\Engine\\OpenGLBackend.h.obj.dt.d.json",

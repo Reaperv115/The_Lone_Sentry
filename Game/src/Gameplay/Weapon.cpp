@@ -40,5 +40,4 @@ void Gameplay::Weapon::OnUpdate(float dt)
 
 void Gameplay::Weapon::OnRender()
 {
-	Engine::Renderer::DrawWeaponTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
 }

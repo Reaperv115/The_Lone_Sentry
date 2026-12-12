@@ -3,9 +3,9 @@
 #include "Input/Input.h"
 #include "Utils/Utilities.h"
 #include "glm/gtc/constants.hpp"
-#include "Renderer/Renderer.h"
 #include "Loadout.h"
-#include "Renderer/Primitives.h"
+#include "Entity/Primitives.h"
+#include "Renderer/RendererFrontend.h"
 
 
 struct GLFWwindow;

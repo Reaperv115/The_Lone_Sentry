@@ -2,8 +2,10 @@
 #include "OpenGLBackend.h"
 
 
-bool Graphics::OpenGLBackend::Initialize(const Engine::GameWindowSettings& windowsettings)
+bool Graphics::OpenGLBackend::OnInitialize(const Engine::GameWindowSettings& windowsettings)
 {
+
+
 	m_windowWidth = windowsettings.width;
 	m_windowHeight = windowsettings.height;
 	m_windowTitle = windowsettings.title;
@@ -51,7 +53,6 @@ bool Graphics::OpenGLBackend::EndFrame()
 	glfwSwapBuffers(m_window);
 	return true;
 }
-
 
 void Graphics::OpenGLBackend::SetAPIFlags()
 {
