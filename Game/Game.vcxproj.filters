@@ -95,5 +95,9 @@
     <None Include="src\Shaders\TriangleGeomColor.frag" />
     <None Include="src\Shaders\BackgroundTexture.vert" />
     <None Include="src\Shaders\BackgroundTexture.frag" />
+    <None Include="src\Shaders\EnemyColor.vert" />
+    <None Include="src\Shaders\EnemyColor.frag" />
+    <None Include="src\Shaders\WeaponColor.vert" />
+    <None Include="src\Shaders\WeaponColor.frag" />
   </ItemGroup>
 </Project>

@@ -20,23 +20,23 @@ namespace Gameplay
 		void OnInit();
 		void OnUpdate();
 		void OnRender();
-		bool IsEmpty() const { return numpowerShots <= 0; }
+		bool IsEmpty() const { return m_numpowerShots <= 0; }
 
-		int GetAmmo() const { return numpowerShots; }
-		inline void NormalShotCollided() { normalshotcollisionDetected = true; }
-		inline void PowerShotCollided() { powershotcollisionDetected = true; }
-		std::vector<Engine::Unique<Weapon>>& GetNormalShots() { return normalshots; }
-		std::vector<Engine::Unique<Weapon>>& GetPowerShots() { return powershots; }
+		int GetAmmo() const { return m_numpowerShots; }
+		inline void NormalShotCollided() { m_normalshotcollisionDetected = true; }
+		inline void PowerShotCollided() { m_powershotcollisionDetected = true; }
+		std::vector<Engine::Unique<Weapon>>& GetNormalShots() { return m_normalshots; }
+		std::vector<Engine::Unique<Weapon>>& GetPowerShots() { return m_powershots; }
 
 
 	private:
 
-		std::vector<Engine::Unique<Weapon>> powershots;
-		std::vector<Engine::Unique<Weapon>> normalshots;
+		std::vector<Engine::Unique<Weapon>> m_powershots;
+		std::vector<Engine::Unique<Weapon>> m_normalshots;
 		
-		bool outofBounds;
-		bool normalshotcollisionDetected, powershotcollisionDetected;
-		int numpowerShots, maxnumPowershots = 10;
-		float reloadTime;
+		bool m_outofbounds;
+		bool m_normalshotcollisionDetected, m_powershotcollisionDetected;
+		int m_numpowerShots, m_maxnumPowershots = 10;
+		float m_reloadTime;
 	};
 }

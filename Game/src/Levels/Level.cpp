@@ -32,9 +32,9 @@ void Gameplay::Level::OnInit(GLFWwindow* window)
 	m_player.OnInit();
 	m_player.GetLoadout().OnInit();
 
-	/*auto enemy = Engine::CreateUnique<Enemy>();
+	auto enemy = Engine::CreateUnique<Enemy>();
 	enemy->OnInit(m_player.GetPosition());
-	m_enemies.push_back(std::move(enemy));*/
+	m_enemies.push_back(std::move(enemy));
 
 	m_ammoCache = Engine::CreateUnique<AmmoCache>();
 
@@ -45,7 +45,7 @@ void Gameplay::Level::OnUpdate(float dt)
 {
 	m_player.OnUpdate(m_window, dt);
 	for (auto& enemy : m_enemies)
-		enemy->OnUpdate(dt);
+		enemy->OnUpdate(m_player.GetPosition(), dt);
 
 	for (auto& powershot : m_player.GetLoadout().GetPowerShots())
 		if (powershot->GetIsActive())
@@ -59,7 +59,7 @@ void Gameplay::Level::OnUpdate(float dt)
 		m_ammoCache->OnUpdate(dt);
 
 
-	/*if (m_enemyspawnTimer <= 0.0f)
+	if (m_enemyspawnTimer <= 0.0f)
 	{
 		auto enemy = Engine::CreateUnique<Enemy>();
 		enemy->OnInit(m_player.GetPosition());
@@ -69,7 +69,7 @@ void Gameplay::Level::OnUpdate(float dt)
 	else
 	{
 		m_enemyspawnTimer -= dt;
-	}*/
+	}
 
 	/*if (m_ammocacheTimer <= 0.0f)
 	{
@@ -93,7 +93,7 @@ void Gameplay::Level::OnUpdate(float dt)
 	}*/
 
 	// check for collisions between player and enemies
-	/*for (auto it = m_enemies.begin(); it != m_enemies.end();)
+	for (auto it = m_enemies.begin(); it != m_enemies.end();)
 	{
 		float playerradius = m_player.GetRadius() * m_player.GetTransform().m_scalar;
 		float enemyradius = (*it)->GetRadius() * (*it)->GetTransform().m_scalar;
@@ -109,7 +109,7 @@ void Gameplay::Level::OnUpdate(float dt)
 		else
 			++it;
 
-	}*/
+	}
 
 	// check for collisions between powershot and enemy
 	for (auto& powershot : m_player.GetLoadout().GetPowerShots())
@@ -219,19 +219,19 @@ void Gameplay::Level::OnUpdate(float dt)
 void Gameplay::Level::OnRender()
 {
 	m_player.OnRender();
+	for (auto& enemy : m_enemies)
+		enemy->OnRender();
 
-
-	/*m_background.OnRender();
+	m_background.OnRender();
 	for (auto& normalshot : m_player.GetLoadout().GetNormalShots())
 		if (normalshot->GetIsActive())
 			normalshot->OnRender();
 	for (auto& powerrshot : m_player.GetLoadout().GetPowerShots())
 		if (powerrshot->GetIsActive())
-			powerrshot->OnRender();*/
+			powerrshot->OnRender();
 	/*if (m_ammoCache)
 		m_ammoCache->OnRender();
-	for (auto& enemy : m_enemies)
-		enemy->OnRender();*/
+	*/
 }
 
 void Gameplay::Level::TestDegreeSampling()

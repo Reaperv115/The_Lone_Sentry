@@ -46,18 +46,6 @@ unsigned int Engine::Shader::CompileShader(unsigned int type, const std::string&
 		Call(glGetShaderiv(id, GL_INFO_LOG_LENGTH, &length));
 		char* message = (char*)_malloca(length + sizeof(char));
 		Call(glGetShaderInfoLog(id, length, &length, message));
-		switch (type)
-		{
-		case GL_VERTEX_SHADER:
-			std::cout << "Failed to compile vertex shader!" << std::endl;
-			break;
-		case GL_FRAGMENT_SHADER:
-			std::cout << "Failed to compile fragment shader!" << std::endl;
-			break;
-		case GL_GEOMETRY_SHADER:
-			std::cout << "Failed to compile geometry shader!" << std::endl;
-			break;
-		}
 		std::cout << message << std::endl;
 		Call(glDeleteShader(id));
 		return 0;

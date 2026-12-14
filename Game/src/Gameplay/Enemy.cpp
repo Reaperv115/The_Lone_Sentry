@@ -60,12 +60,21 @@ void Gameplay::Enemy::OnInit(const glm::vec3& target)
 	m_transform.m_rotationAngle = atan2f(dy, dx) - glm::half_pi<float>();
 }
 
+void Gameplay::Enemy::OnUpdate(const glm::vec3& playerposition, float dt)
+{
+	glm::vec3 direction = glm::normalize(playerposition - m_transform.m_position);
+
+	m_transform.m_rotationAngle = atan2f(direction.y, direction.x) - glm::half_pi<float>();
+
+	m_transform.m_position += m_speed * direction * dt;
+}
+
 void Gameplay::Enemy::OnUpdate(float dt)
 {
-	glm::vec3 direction = glm::normalize(m_target - m_transform.m_position);
-	m_transform.m_position += m_speed * direction * dt;
+
 }
 
 void Gameplay::Enemy::OnRender()
 {
+	Renderer::RendererFrontend::DrawEnemyTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
 }

@@ -13,14 +13,34 @@ bool Renderer::RendererFrontend::OnInitialize()
 	return true;
 }
 
-void Renderer::RendererFrontend::DrawTriangle(const glm::vec3& position, const float rotation, const float scale)
+void Renderer::RendererFrontend::DrawPlayerTriangle(const glm::vec3& position, const float rotation, const float scale)
 {
-	m_instance->DrawTriangleImpl(position, rotation, scale);
+	m_instance->DrawPlayerTriangleImpl(position, rotation, scale);
 }
 
-void Renderer::RendererFrontend::DrawTriangleImpl(const glm::vec3& position, const float rotation, const float scale)
+void Renderer::RendererFrontend::DrawPlayerTriangleImpl(const glm::vec3& position, const float rotation, const float scale)
 {
-	m_rendererbackend->DrawTriangle(position, rotation, scale);
+	m_rendererbackend->DrawPlayerTriangle(position, rotation, scale);
+}
+
+void Renderer::RendererFrontend::DrawEnemyTriangle(const glm::vec3& position, const float rotation, const float scale)
+{
+	m_instance->DrawEnemyTriangleImpl(position, rotation, scale);
+}
+
+void Renderer::RendererFrontend::DrawEnemyTriangleImpl(const glm::vec3& position, const float rotation, const float scale)
+{
+	m_rendererbackend->DrawEnemyTriangle(position, rotation, scale);
+}
+
+void Renderer::RendererFrontend::DrawWeaponTriangle(const glm::vec3& position, const float rotation, const float scale)
+{
+	m_instance->DrawWeaponTriangleImpl(position, rotation, scale);
+}
+
+void Renderer::RendererFrontend::DrawWeaponTriangleImpl(const glm::vec3& position, const float rotation, const float scale)
+{
+	m_rendererbackend->DrawWeaponTriangle(position, rotation, scale);
 }
 
 void Renderer::RendererFrontend::DrawSquare(const glm::vec3& position, const float rotation, const float scale)

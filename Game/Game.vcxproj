@@ -170,6 +170,8 @@
   <ItemGroup>
     <None Include="src\Shaders\BackgroundTexture.frag" />
     <None Include="src\Shaders\BackgroundTexture.vert" />
+    <None Include="src\Shaders\EnemyColor.frag" />
+    <None Include="src\Shaders\EnemyColor.vert" />
     <None Include="src\Shaders\TriangleColor.frag" />
     <None Include="src\Shaders\TriangleColor.vert" />
     <None Include="src\Shaders\SquareColor.frag" />
@@ -181,6 +183,8 @@
     <None Include="src\Shaders\TriangleTexture.frag" />
     <None Include="src\Shaders\TriangleTexture.vert" />
     <None Include="src\Shaders\TriangleGeomColor.geom" />
+    <None Include="src\Shaders\WeaponColor.frag" />
+    <None Include="src\Shaders\WeaponColor.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

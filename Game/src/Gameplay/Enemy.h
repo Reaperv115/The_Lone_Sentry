@@ -5,6 +5,7 @@
 #include <random>
 #include "glm/gtc/constants.hpp"
 #include"Entity/Primitives.h"
+#include "Renderer/RendererFrontend.h"
 
 namespace Gameplay
 {
@@ -17,6 +18,7 @@ namespace Gameplay
 		void OnInit() override;
 		void OnInit(const glm::vec3& target);
 		void OnUpdate(float dt) override;
+		void OnUpdate(const glm::vec3& playerposition, float dt) override;
 		void OnRender() override;
 
 		Transform::Transform& GetTransform() { return m_transform; }
@@ -26,6 +28,5 @@ namespace Gameplay
 		glm::vec3 m_target;
 		float m_orbitradius;
 		float m_orbitangle;
-		Transform::Transform m_transform;
 	};
 }

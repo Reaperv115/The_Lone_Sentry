@@ -20,7 +20,7 @@ namespace Gameplay
 
 		void OnInit() override;
 		void OnUpdate(float dt) override;
-		void OnUpdate(GLFWwindow* window, float dt) override;
+		void OnUpdate(GLFWwindow* window, float dt);
 		void OnRender() override;
 
 		inline bool IsShotLoaded() const { return shotLoaded; }

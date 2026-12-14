@@ -1,14 +1,14 @@
 #pragma once
 #include "glm/glm.hpp"
 #include <glm/gtc/constants.hpp>
-#include "Textures/Texture.h"
 #include "Entity/Entity.h"
 #include "Entity/Primitives.h"
+#include "Renderer/RendererFrontend.h"
 
 namespace Gameplay
 
 {
-	class Weapon : public Primitives::Triangle
+	class Weapon : public Engine::Entity, public Primitives::Triangle
 	{
 	public:
 		Weapon(const glm::vec3& playerposition, const glm::vec3& target);
@@ -16,8 +16,14 @@ namespace Gameplay
 		~Weapon();
 
 		void OnInit(const glm::vec3& playerposition, const glm::vec3& target);
-		void OnUpdate(float dt);
-		void OnRender();
+
+		virtual void OnInit() override;
+		virtual void OnUpdate(float dt) override;
+		virtual void OnUpdate(GLFWwindow* window, float dt) override {}
+		virtual void OnUpdate(const glm::vec3& playerposition, float dt) override {}
+		virtual void OnRender() override;
+
+
 		inline void SetIsActive(bool active) { m_isActive = active; }
 		inline bool GetIsActive() const { return m_isActive; }
 

@@ -1,10 +1,11 @@
+#include "gepch.h"
 #include "Loadout.h"
 
 namespace Gameplay
 {
 
 	Loadout::Loadout()
-		: numpowerShots(10), reloadTime(1.0f), normalshotcollisionDetected(false), powershotcollisionDetected(false)
+		: m_numpowerShots(10), m_reloadTime(1.0f), m_normalshotcollisionDetected(false), m_powershotcollisionDetected(false), m_outofbounds(false)
 	{
 		
 	}
@@ -16,9 +17,9 @@ namespace Gameplay
 
 	void Loadout::OnInit()
 	{
-		for (int i = 0; i < maxnumPowershots; ++i)
+		for (int i = 0; i < m_maxnumPowershots; ++i)
 		{
-			powershots.push_back(Engine::CreateUnique<Weapon>());
+			m_powershots.push_back(Engine::CreateUnique<Weapon>());
 		}
 	}
 
@@ -26,16 +27,16 @@ namespace Gameplay
 	{
 		for (int i = 0; i < numshots; ++i)
 		{
-			powershots.push_back(Engine::CreateUnique<Weapon>());
+			m_powershots.push_back(Engine::CreateUnique<Weapon>());
 		}
 	}
 
 	void Loadout::FullReload()
 	{
-		int numpowershotsToAdd = maxnumPowershots - numpowerShots;
+		int numpowershotsToAdd = m_maxnumPowershots - m_numpowerShots;
 		for (int i = 0; i < numpowershotsToAdd; ++i)
 		{
-			powershots.push_back(Engine::CreateUnique<Weapon>());
+			m_powershots.push_back(Engine::CreateUnique<Weapon>());
 		}
 	}
 
@@ -48,14 +49,14 @@ namespace Gameplay
 		}
 		else
 		{
-			for (auto& missile : powershots)
+			for (auto& missile : m_powershots)
 			{
 				if (!missile->GetIsActive())
 				{
 					missile->OnInit(startingpos, target);
 					missile->SetIsActive(true);
-					--numpowerShots;
-					std::cout << "Shot fired! Remaining ammo: " << numpowerShots << std::endl;
+					--m_numpowerShots;
+					std::cout << "Shot fired! Remaining ammo: " << m_numpowerShots << std::endl;
 					break;
 				}
 			}
@@ -67,35 +68,35 @@ namespace Gameplay
 		Engine::Unique<Weapon> normshot = Engine::CreateUnique<Weapon>();
 		normshot->OnInit(startingpos, target);
 		normshot->SetIsActive(true);
-		normalshots.push_back(std::move(normshot));
+		m_normalshots.push_back(std::move(normshot));
 	}
 
 	
 
 	void Loadout::OnUpdate()
 	{
-		for (auto& powershot : powershots)
+		for (auto& powershot : m_powershots)
 		{
 			if  ((powershot)->GetIsActive())
 			{
 				if ((powershot)->GetPosition().x < -10.0f || (powershot)->GetPosition().x > 10.0f ||
 					(powershot)->GetPosition().y < -10.0f || (powershot)->GetPosition().y > 10.0f)
 				{
-					outofBounds = true;
+					m_outofbounds = true;
 					break;
 				}
 
-				if (powershotcollisionDetected || outofBounds)
+				if (m_powershotcollisionDetected || m_outofbounds)
 				{
 					(powershot)->SetIsActive(false);
-					powershotcollisionDetected = false;
-					outofBounds = false;
+					m_powershotcollisionDetected = false;
+					m_outofbounds = false;
 					break;
 				}
 			}
 		}
 
-		for (auto& normshot : normalshots)
+		for (auto& normshot : m_normalshots)
 		{
 			if (normshot->GetIsActive())
 			{
@@ -104,10 +105,10 @@ namespace Gameplay
 				{
 					normshot->SetIsActive(false);
 				}
-				else if (normalshotcollisionDetected)
+				else if (m_normalshotcollisionDetected)
 				{
 					normshot->SetIsActive(false);
-					normalshotcollisionDetected = false;
+					m_normalshotcollisionDetected = false;
 				}
 			}
 		}
@@ -115,13 +116,13 @@ namespace Gameplay
 
 	void Loadout::OnRender()
 	{
-		for (auto& powershot : powershots)
+		for (auto& powershot : m_powershots)
 		{
 			if (powershot->GetIsActive())
 				powershot->OnRender();
 		}
 
-		for (auto& normalshot : normalshots)
+		for (auto& normalshot : m_normalshots)
 		{
 			if (normalshot->GetIsActive())
 				normalshot->OnRender();

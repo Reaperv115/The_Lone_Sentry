@@ -24,16 +24,9 @@ void Renderer::OpenGLRendererBackend::PrepareGeometry()
 
 	Primitives::Vertex trianglecolorvertices[3] =
 	{
-		v1 = Primitives::Vertex(-0.25f, -0.25f,  0.0f,   1.0f, 0.0f, 0.0f,  0.0f, 0.0f), // bottom left
-		v2 = Primitives::Vertex(0.0f,  0.25f,  0.0f,   0.0f, 1.0f, 0.0f,  0.0f, 0.0f), // top center
-		v3 = Primitives::Vertex(0.25f, -0.25f, 0.0f,   0.0f, 0.0f, 1.0f,  0.0f, 0.0f)  // bottom right
-
-	};
-	Primitives::Vertex triangletexturevertices[3] =
-	{
-		v1 = Primitives::Vertex(-0.25f, 0.25f,  0.0f,   0.0f, 0.0f, 0.0f,   1.0f, 0.0f), // bottom left
-		v2 = Primitives::Vertex(0.0f,   0.25f,  0.0f,   0.0f, 0.0f, 0.0f,   0.5f, 0.0f), // top center
-		v3 = Primitives::Vertex(0.25f, -0.25f,  0.0f,   0.0f, 0.0f, 0.0f,   1.0f, 0.0f)  // bottom right
+		v1 = Primitives::Vertex(-0.25f, -0.25f, 0.0f, 1.0f, 0.0f, 0.0f,  1.0f, 0.0f), // bottom left
+		v2 = Primitives::Vertex(0.0f,    0.25f, 0.0f, 0.0f, 1.0f, 0.0f,  0.5f, 0.0f), // top center
+		v3 = Primitives::Vertex(0.25f, - 0.25f, 0.0f, 0.0f, 0.0f, 1.0f,  -1.0f, 0.0f)  // bottom right
 
 	};
 	m_triangle.CalculateRadius(glm::vec3(v1.x, v1.y, v1.z), glm::vec3(v2.x, v2.y, v2.z), glm::vec3(v3.x, v3.y, v3.z));
@@ -53,28 +46,16 @@ void Renderer::OpenGLRendererBackend::PrepareGeometry()
 
 	m_triangle.ib = Engine::CreateUnique<Engine::IndexBuffer>(triangleindices, std::size(triangleindices));
 
-
-	//m_triangle.shader[ShaderUsage::color] = Engine::CreateUnique<Engine::Shader>("src/Shaders/TriangleColor.vert", "src/Shaders/TriangleColor.frag");
-	//BindUniformBlock(m_triangle.shader[ShaderUsage::color]->GetID(), "Transform");
-
 	// creating square primitive
 	Primitives::Vertex sv1, sv2, sv3, sv4;
 
 
 	Primitives::Vertex squarecolorvertices[4] =
 	{
-		sv1 = Primitives::Vertex{ -0.25f, -0.25f,  0.0f,	1.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-		sv2 = Primitives::Vertex{ -0.25f,  0.25f,  0.0f,	0.0f, 1.0f, 0.0f, 1.0f, 0.0f },
-		sv3 = Primitives::Vertex{ 0.25f,  -0.25f, 0.0f,	    0.0f, 0.0f, 1.0f, 1.0f, 1.0f },
-		sv4 = Primitives::Vertex{ 0.25f,  0.25f,  0.0f,     1.0f, 0.0f, 0.0f, 0.0f, 1.0f }
-
-	};
-	Primitives::Vertex squaretexturevertices[4] =
-	{
-		sv1 = Primitives::Vertex{ -0.25f, -0.25f,  0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-		sv2 = Primitives::Vertex{ -0.25f,  0.25f,  0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f },
-		sv3 = Primitives::Vertex{ 0.25f,  -0.25f, 0.0f,	 0.0f, 0.0f, 0.0f, 1.0f, 1.0f },
-		sv4 = Primitives::Vertex{ 0.25f,  0.25f,  0.0f,  0.0f, 0.0f, 0.0f, 0.0f, 1.0f }
+		sv1 = Primitives::Vertex{ -0.25f, -0.25f,  0.0f,  1.0f, 0.0f, 0.0f,  0.0f, 0.0f },
+		sv2 = Primitives::Vertex{ -0.25f,  0.25f,  0.0f,  0.0f, 1.0f, 0.0f,  1.0f, 0.0f },
+		sv3 = Primitives::Vertex{ 0.25f,  -0.25f, 0.0f,	  0.0f, 0.0f, 1.0f,  1.0f, 1.0f },
+		sv4 = Primitives::Vertex{ 0.25f,  0.25f,  0.0f,	  1.0f, 0.0f, 0.0f,  0.0f, 1.0f }
 
 	};
 	m_square.CalculateRadius(glm::vec3(sv1.x, sv1.y, sv1.z), glm::vec3(sv2.x, sv2.y, sv2.z), glm::vec3(sv3.x, sv3.y, sv3.z), glm::vec3(sv4.x, sv4.y, sv4.z));
@@ -93,13 +74,9 @@ void Renderer::OpenGLRendererBackend::PrepareGeometry()
 	m_squarevertexarray->AddVertexBuffer(*m_square.vb, *m_square.vbl);
 
 	m_square.ib = Engine::CreateUnique<Engine::IndexBuffer>(squareindices, 6);
-
-
-	//m_square.shaders[ShaderUsage::color] = Engine::CreateUnique<Engine::Shader>("src/Shaders/SquareColor.vert", "src/Shaders/SquareColor.frag");
-	//BindUniformBlock(m_square.shaders[ShaderUsage::color]->GetID(), "Transform", 1);
 }
 
-void Renderer::OpenGLRendererBackend::DrawTriangle(const glm::vec3& position, const float rotation, const float scale)
+void Renderer::OpenGLRendererBackend::DrawPlayerTriangle(const glm::vec3& position, const float rotation, const float scale)
 {
 	glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
 	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
@@ -110,6 +87,62 @@ void Renderer::OpenGLRendererBackend::DrawTriangle(const glm::vec3& position, co
 	m_trianglecb->Bind();
 
 	auto shader = FindShaderByName("TriangleColor");
+	if (!shader)
+	{
+		std::println("Failed to load triangle color shader");
+		return;
+	}
+	else
+	{
+		BindUniformBlock(shader->GetID(), "Transform", 0);
+		shader->Bind();
+	}
+
+	m_trianglevertexarray->Bind();
+	m_triangle.vb->Bind();
+	m_triangle.ib->Bind();
+	Call(glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr))
+}
+
+void Renderer::OpenGLRendererBackend::DrawEnemyTriangle(const glm::vec3& position, const float rotation, const float scale)
+{
+	glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
+	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
+	transform = glm::scale(transform, glm::vec3(scale, scale, scale));
+	transform = Engine::Camera::GetModelViewProjectionMatrix(transform);
+
+	m_trianglecb->SetData(&transform, sizeof(glm::mat4), 0);
+	m_trianglecb->Bind();
+
+	auto shader = FindShaderByName("EnemyColor");
+	if (!shader)
+	{
+		std::println("Failed to load triangle color shader");
+		return;
+	}
+	else
+	{
+		BindUniformBlock(shader->GetID(), "Transform", 0);
+		shader->Bind();
+	}
+
+	m_trianglevertexarray->Bind();
+	m_triangle.vb->Bind();
+	m_triangle.ib->Bind();
+	Call(glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr))
+}
+
+void Renderer::OpenGLRendererBackend::DrawWeaponTriangle(const glm::vec3& position, const float rotation, const float scale)
+{
+	glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
+	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
+	transform = glm::scale(transform, glm::vec3(scale, scale, scale));
+	transform = Engine::Camera::GetModelViewProjectionMatrix(transform);
+
+	m_trianglecb->SetData(&transform, sizeof(glm::mat4), 0);
+	m_trianglecb->Bind();
+
+	auto shader = FindShaderByName("WeaponColor");
 	if (!shader)
 	{
 		std::println("Failed to load triangle color shader");
