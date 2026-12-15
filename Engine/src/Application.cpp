@@ -31,8 +31,10 @@ void Engine::Application::OnInit(const Engine::GameWindowSettings& settings)
 			return;
 		}
 
+		m_camera = CreateUnique<Camera>();
+		m_camera->OnInit(settings);
 	}
-
+	
 	m_graphicsrendererbackend = CreateUnique<Renderer::OpenGLRendererBackend>();
 	m_graphicsrendererbackend->OnInitialize();
 
@@ -53,7 +55,7 @@ void Engine::Application::OnInit(const Engine::GameWindowSettings& settings)
 	auto imguiLayer = CreateUnique<Gameplay::ImGuiLayer>(Graphics::OpenGLBackend::GetNativeWindow(), gamelayer->GetLevel());
 	m_layerstack.PushLayer(std::move(imguiLayer));
 
-	m_camera = Camera();
+	
 	Input::Initialize(Graphics::OpenGLBackend::GetNativeWindow());
 	
 }

@@ -6,9 +6,9 @@ bool Graphics::OpenGLBackend::OnInitialize(const Engine::GameWindowSettings& win
 {
 
 
-	m_windowWidth = windowsettings.width;
-	m_windowHeight = windowsettings.height;
-	m_windowTitle = windowsettings.title;
+	m_windowWidth = windowsettings.m_width;
+	m_windowHeight = windowsettings.m_height;
+	m_windowTitle = windowsettings.m_title;
 
 	//m_window = window;
 	if (!glfwInit())

@@ -585,7 +585,8 @@
             "c:\\dev\\game_engine\\engine\\src\\vendor\\glm\\gtc\\matrix_transform.inl",
             "c:\\dev\\game_engine\\engine\\src\\renderer\\openglrendererbackend.h",
             "c:\\dev\\game_engine\\engine\\src\\buffers\\constantbuffer.h",
-            "c:\\dev\\game_engine\\engine\\src\\camera\\camera.h"
+            "c:\\dev\\game_engine\\engine\\src\\camera\\camera.h",
+            "c:\\dev\\game_engine\\engine\\src\\gamewindowsettings.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

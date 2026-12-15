@@ -4,16 +4,30 @@
 Engine::Camera::Camera()
 	:m_eyeposition(glm::vec3(0.0f, 0.0f, 3.0f))
 {
-	m_viewMatrix = glm::lookAt(m_eyeposition, { 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f });
-	m_projectionMatrix = glm::ortho(-m_aspect * m_fov, m_aspect * m_fov, -m_fov, m_fov, 0.1f, 1000.0f);
+	
 }
 
-glm::mat4x4 Engine::Camera::GetModelViewProjectionMatrix(const glm::mat4x4 modelWorldmat)
+Engine::Camera::Camera(const GameWindowSettings& settings)
+	: m_eyeposition(glm::vec3(0.0f, 0.0f, 3.0f))
 {
-	return instance.GetModelViewProjectionMatrixImpl(modelWorldmat);
 }
 
-glm::mat4x4 Engine::Camera::GetModelViewProjectionMatrixImpl(const glm::mat4x4 modelWorldmat)
+void Engine::Camera::OnInit(const GameWindowSettings& settings)
+{
+	m_instance = this;
+	m_settings = &settings;
+	m_aspect = settings.m_aspect;
+
+	m_viewMatrix = glm::lookAt(m_eyeposition, { 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f });
+	m_projectionMatrix = glm::ortho(settings.m_left, settings.m_right, settings.m_bottom, settings.m_top, 0.1f, 1000.0f);
+}
+
+glm::mat4x4 Engine::Camera::GetProjectionViewModelMatrix(const glm::mat4x4 modelWorldmat)
+{
+	return m_instance->GetProjectionViewModelMatrixImpl(modelWorldmat);
+}
+
+glm::mat4x4 Engine::Camera::GetProjectionViewModelMatrixImpl(const glm::mat4x4 modelWorldmat)
 {
 	glm::mat4 mat = m_projectionMatrix * m_viewMatrix * modelWorldmat;
 	return mat;
@@ -21,12 +35,12 @@ glm::mat4x4 Engine::Camera::GetModelViewProjectionMatrixImpl(const glm::mat4x4 m
 
 void Engine::Camera::SetProjectionValues(float fov, float aspect)
 {
-	instance.SetProjectionValuesImpl(fov, aspect);
+	m_instance->SetProjectionValuesImpl(fov, aspect);
 }
 
 void Engine::Camera::SetProjectionValuesImpl(float fov, float aspect)
 {
-	m_projectionMatrix = glm::ortho(-aspect * fov, aspect * fov, -fov, fov, 0.1f, 1.000f);
+	m_projectionMatrix = glm::ortho(-aspect * fov, aspect * fov, m_settings->m_bottom, m_settings->m_top, 0.1f, 1.000f);
 }
 
-Engine::Camera Engine::Camera::instance = Camera();
+Engine::Camera* Engine::Camera::m_instance = nullptr;

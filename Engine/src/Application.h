@@ -29,7 +29,7 @@ namespace Engine
 		LayerStack m_layerstack;
 		bool m_isRunning;
 
-		Camera m_camera;
+		Unique<Camera> m_camera;
 		Unique<Graphics::GraphicsBackend> m_graphicsbackend;
 		Unique<Renderer::GraphicsRendererBackend> m_graphicsrendererbackend;
 		Unique<Renderer::RendererFrontend> m_rendererfrontend;

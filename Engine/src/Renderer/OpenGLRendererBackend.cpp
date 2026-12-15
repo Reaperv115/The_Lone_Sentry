@@ -81,7 +81,7 @@ void Renderer::OpenGLRendererBackend::DrawPlayerTriangle(const glm::vec3& positi
 	glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
 	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
 	transform = glm::scale(transform, glm::vec3(scale, scale, scale));
-	transform = Engine::Camera::GetModelViewProjectionMatrix(transform);
+	transform = Engine::Camera::GetProjectionViewModelMatrix(transform);
 
 	m_trianglecb->SetData(&transform, sizeof(glm::mat4), 0);
 	m_trianglecb->Bind();
@@ -109,7 +109,7 @@ void Renderer::OpenGLRendererBackend::DrawEnemyTriangle(const glm::vec3& positio
 	glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
 	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
 	transform = glm::scale(transform, glm::vec3(scale, scale, scale));
-	transform = Engine::Camera::GetModelViewProjectionMatrix(transform);
+	transform = Engine::Camera::GetProjectionViewModelMatrix(transform);
 
 	m_trianglecb->SetData(&transform, sizeof(glm::mat4), 0);
 	m_trianglecb->Bind();
@@ -137,7 +137,7 @@ void Renderer::OpenGLRendererBackend::DrawWeaponTriangle(const glm::vec3& positi
 	glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
 	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
 	transform = glm::scale(transform, glm::vec3(scale, scale, scale));
-	transform = Engine::Camera::GetModelViewProjectionMatrix(transform);
+	transform = Engine::Camera::GetProjectionViewModelMatrix(transform);
 
 	m_trianglecb->SetData(&transform, sizeof(glm::mat4), 0);
 	m_trianglecb->Bind();
@@ -165,7 +165,7 @@ void Renderer::OpenGLRendererBackend::DrawSquare(const glm::vec3& position, cons
 	/*glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
 	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
 	transform = glm::scale(transform, glm::vec3(scale, scale, scale));
-	transform = Engine::Camera::GetModelViewProjectionMatrix(transform);
+	transform = Engine::Camera::GetProjectionViewModelMatrix(transform);
 
 	squareCB->SetData(&transform, sizeof(glm::mat4));
 	squareCB->Bind();
