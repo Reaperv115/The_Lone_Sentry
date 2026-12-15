@@ -43,14 +43,14 @@ void Renderer::RendererFrontend::DrawWeaponTriangleImpl(const glm::vec3& positio
 	m_rendererbackend->DrawWeaponTriangle(position, rotation, scale);
 }
 
-void Renderer::RendererFrontend::DrawSquare(const glm::vec3& position, const float rotation, const float scale)
+void Renderer::RendererFrontend::DrawSquare(const glm::vec3& position, const float scale)
 {
-
+	m_instance->DrawSquareImpl(position, scale);
 }
 
-void Renderer::RendererFrontend::DrawSquareImpl(const glm::vec3& position, const float rotation, const float scale)
+void Renderer::RendererFrontend::DrawSquareImpl(const glm::vec3& position, const float scale)
 {
-
+	m_rendererbackend->DrawSquare(position, scale);
 }
 
 Renderer::RendererFrontend* Renderer::RendererFrontend::m_instance = nullptr;

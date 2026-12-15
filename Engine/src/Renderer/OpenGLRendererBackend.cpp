@@ -15,7 +15,7 @@ bool Renderer::OpenGLRendererBackend::OnInitialize()
 void Renderer::OpenGLRendererBackend::PrepareGeometry()
 {
 	m_trianglecb = Engine::CreateUnique<Engine::ConstantBuffer>(sizeof(glm::mat4), 0);
-	m_squarecb = Engine::CreateUnique<Engine::ConstantBuffer>(sizeof(glm::mat4), 1);
+	m_squarecb = Engine::CreateUnique<Engine::ConstantBuffer>(sizeof(glm::mat4), 0);
 	m_trianglevertexarray = Engine::CreateUnique<Engine::VertexArray>();
 	m_squarevertexarray = Engine::CreateUnique<Engine::VertexArray>();
 
@@ -160,20 +160,30 @@ void Renderer::OpenGLRendererBackend::DrawWeaponTriangle(const glm::vec3& positi
 	Call(glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr))
 }
 
-void Renderer::OpenGLRendererBackend::DrawSquare(const glm::vec3& position, const float rotation, const float scale)
+void Renderer::OpenGLRendererBackend::DrawSquare(const glm::vec3& position, const float scale)
 {
-	/*glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
-	transform = glm::rotate(transform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));
+	glm::mat4x4 transform = glm::translate(glm::mat4(1.0f), position);
 	transform = glm::scale(transform, glm::vec3(scale, scale, scale));
 	transform = Engine::Camera::GetProjectionViewModelMatrix(transform);
 
-	squareCB->SetData(&transform, sizeof(glm::mat4));
-	squareCB->Bind();
+	m_squarecb->SetData(&transform, sizeof(glm::mat4), 0);
+	m_squarecb->Bind();
 
-	square.shaders[ShaderUsage::color]->Bind();
-	m_colorvertexarray->Bind();
-	square.ib->Bind();
-	Call(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr))*/
+	auto shader = FindShaderByName("AmmoCacheColor");
+	if (!shader)
+	{
+		std::println("Failed to load ammo cache color shader");
+		return;
+	}
+	else
+	{
+		BindUniformBlock(shader->GetID(), "Transform", 0);
+		shader->Bind();
+	}
+	m_squarevertexarray->Bind();
+	m_square.vb->Bind();
+	m_square.ib->Bind();
+	Call(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr))
 }
 
 void Renderer::OpenGLRendererBackend::BindUniformBlock(const unsigned int shaderid, const std::string& blockname, const unsigned int bindingslot)

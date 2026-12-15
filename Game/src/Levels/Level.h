@@ -30,7 +30,7 @@ namespace Gameplay
 		GLFWwindow* m_window;
 		Player m_player;
 		Loadout m_loadout;
-		Engine::Unique<AmmoCache> m_ammoCache = nullptr;
+		Engine::Unique<AmmoCache> m_ammocache = nullptr;
 		std::vector<Engine::Unique<Enemy>> m_enemies;
 		Engine::Background m_background;
 

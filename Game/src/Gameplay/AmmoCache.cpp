@@ -4,10 +4,8 @@
 static thread_local std::mt19937 rng(std::random_device{}());
 
 Gameplay::AmmoCache::AmmoCache()
-	: transform(Transform::Transform())
 {
-	OnInit();
-	//std::cout << "Ammo Cache spawned at: " << this->transform.position.x << ", " << this->transform.position.y << std::endl;
+	
 }
 
 Gameplay::AmmoCache::~AmmoCache()
@@ -17,24 +15,27 @@ Gameplay::AmmoCache::~AmmoCache()
 
 void Gameplay::AmmoCache::OnInit()
 {
-	transform.m_scalar = 1.0f;
-	std::uniform_int_distribution<int> dist(negbounds, posbounds);
+	m_transform.m_scalar = 1.0f;
+	std::uniform_int_distribution<int> dist(m_negbounds, m_posbounds);
 
 
-	transform.m_position = glm::vec3(negbounds, dist(rng), 0.0f);
+	m_transform.m_position = glm::vec3(m_negbounds, dist(rng), 0.0f);
+	std::println("AmmoCache position: ({}, {}, {})", m_transform.m_position.x, m_transform.m_position.y, m_transform.m_position.z);
 
-	direction = glm::vec3(1.0f, 0.0f, 0.0f);
+	m_direction = glm::vec3(1.0f, 0.0f, 0.0f);
 }
 
 void Gameplay::AmmoCache::OnUpdate(float dt)
 {
-	transform.m_position += direction * dt * speed;
+	m_transform.m_position += m_direction * dt * m_speed;
+	std::println("AmmoCache position: ({}, {}, {})", m_transform.m_position.x, m_transform.m_position.y, m_transform.m_position.z);
 	
-	if (transform.m_position.x > posbounds)
-		outofBounds = true;
+	if (m_transform.m_position.x > m_posbounds)
+		m_outofBounds = true;
 }
 
 void Gameplay::AmmoCache::OnRender()
 {
+	Renderer::RendererFrontend::DrawSquare(m_transform.m_position, m_transform.m_scalar);
 }
 

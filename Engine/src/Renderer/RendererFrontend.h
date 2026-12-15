@@ -17,8 +17,8 @@ namespace Renderer
 		void DrawEnemyTriangleImpl(const glm::vec3& position, const float rotation, const float scale);
 		static void DrawWeaponTriangle(const glm::vec3& position, const float rotation, const float scale);
 		void DrawWeaponTriangleImpl(const glm::vec3& position, const float rotation, const float scale);
-		static void DrawSquare(const glm::vec3& position, const float rotation, const float scale);
-		void DrawSquareImpl(const glm::vec3& position, const float rotation, const float scale);
+		static void DrawSquare(const glm::vec3& position, const float scale);
+		void DrawSquareImpl(const glm::vec3& position, const float scale);
 	private:
 		Engine::Unique<Renderer::GraphicsRendererBackend> m_rendererbackend;
 

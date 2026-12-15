@@ -4,31 +4,34 @@
 #include <random>
 #include "Entity/Entity.h"
 #include "Entity/Primitives.h"
+#include "Renderer/RendererFrontend.h"
 
 namespace Gameplay
 {
-	class AmmoCache : public Primitives::Square
+	class AmmoCache : public Primitives::Square, public Engine::Entity
 	{
 	public:
 		AmmoCache();
 		~AmmoCache();
 
-		void OnInit();
-		void OnUpdate(float dt);
-		void OnRender();
+		void OnInit() override;
+		void OnUpdate(float dt) override;
+		void OnRender() override;
 
-		glm::vec3& GetPosition() { return transform.m_position; }
-		Transform::Transform& GetTransform() { return transform; }
-		bool IsOutofBounds() const { return outofBounds; }
+		void OnUpdate(GLFWwindow* window, float dt) override {}
+		void OnUpdate(const glm::vec3& playerposition, float dt) override {}
+
+		glm::vec3& GetPosition() { return m_transform.m_position; }
+		Transform::Transform& GetTransform() { return m_transform; }
+		bool IsOutofBounds() const { return m_outofBounds; }
 
 	private:
-		Transform::Transform transform;
-		glm::vec3 direction;
-		glm::vec3 target;
+		glm::vec3 m_direction;
+		glm::vec3 m_target;
 
-		bool outofBounds = false;
+		bool m_outofBounds = false;
 
-		int posbounds = 6, negbounds = -6;
-		float speed = 2.0f;
+		int m_posbounds = 5, m_negbounds = -5;
+		float m_speed = 2.0f;
 	};
 }

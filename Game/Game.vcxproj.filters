@@ -99,5 +99,7 @@
     <None Include="src\Shaders\EnemyColor.frag" />
     <None Include="src\Shaders\WeaponColor.vert" />
     <None Include="src\Shaders\WeaponColor.frag" />
+    <None Include="src\Shaders\AmmoCacheColor.vert" />
+    <None Include="src\Shaders\AmmoCacheColor.frag" />
   </ItemGroup>
 </Project>

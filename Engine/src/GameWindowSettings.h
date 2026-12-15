@@ -9,8 +9,9 @@ namespace Engine
 		float m_height = 1080;
 		float m_aspect = m_width / m_height;
 
-		float m_halfheight = 5.0f;
-		float m_halfwidth = m_halfheight * m_aspect;
+		float m_camerasize = 5.0f;
+		float m_halfwidth = m_camerasize * m_aspect;
+		float m_halfheight = m_camerasize;
 
 		float m_left = -m_halfwidth;
 		float m_right = m_halfwidth;

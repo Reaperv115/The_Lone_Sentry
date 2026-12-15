@@ -29,8 +29,7 @@ glm::mat4x4 Engine::Camera::GetProjectionViewModelMatrix(const glm::mat4x4 model
 
 glm::mat4x4 Engine::Camera::GetProjectionViewModelMatrixImpl(const glm::mat4x4 modelWorldmat)
 {
-	glm::mat4 mat = m_projectionMatrix * m_viewMatrix * modelWorldmat;
-	return mat;
+	return m_projectionMatrix * m_viewMatrix * modelWorldmat;
 }
 
 void Engine::Camera::SetProjectionValues(float fov, float aspect)

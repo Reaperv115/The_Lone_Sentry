@@ -23,7 +23,7 @@ Gameplay::Level::~Level()
 
 void Gameplay::Level::OnInit(GLFWwindow* window)
 {
-	this->m_window = window;
+	m_window = window;
 	if (!m_background.OnInit("src/Assets/Textures/arcade_shooter_background.jpg"))
 	{
 		std::println("Failed to load background texture");
@@ -36,9 +36,8 @@ void Gameplay::Level::OnInit(GLFWwindow* window)
 	enemy->OnInit(m_player.GetPosition());
 	m_enemies.push_back(std::move(enemy));
 
-	m_ammoCache = Engine::CreateUnique<AmmoCache>();
-
-	//TestDegreeSampling();
+	m_ammocache = Engine::CreateUnique<AmmoCache>();
+	m_ammocache->OnInit();
 }
 
 void Gameplay::Level::OnUpdate(float dt)
@@ -55,8 +54,8 @@ void Gameplay::Level::OnUpdate(float dt)
 		if (normalshot->GetIsActive())
 			normalshot->OnUpdate(dt);
 
-	if (m_ammoCache)
-		m_ammoCache->OnUpdate(dt);
+	if (m_ammocache)
+		m_ammocache->OnUpdate(dt);
 
 
 	if (m_enemyspawnTimer <= 0.0f)
@@ -140,19 +139,19 @@ void Gameplay::Level::OnUpdate(float dt)
 
 	for (auto& powershot : m_player.GetLoadout().GetPowerShots())
 	{
-		if (powershot->GetIsActive() && m_ammoCache)
+		if (powershot->GetIsActive() && m_ammocache)
 		{
-			if (!m_ammoCache->IsOutofBounds())
+			if (!m_ammocache->IsOutofBounds())
 			{
 				float weaponradius = powershot->GetRadius() * powershot->GetTransform().m_scalar;
-				float ammocacheradius = m_ammoCache->GetRadius() * m_ammoCache->GetTransform().m_scalar;
+				float ammocacheradius = m_ammocache->GetRadius() * m_ammocache->GetTransform().m_scalar;
 				if (Engine::CollisionDetection::CheckCollision(powershot->GetPosition(),
-					m_ammoCache->GetPosition(),
+					m_ammocache->GetPosition(),
 					weaponradius,
 					ammocacheradius))
 				{
 					std::println("ammo cache hit");
-					m_ammoCache = nullptr;
+					m_ammocache = nullptr;
 				}
 			}
 
@@ -193,19 +192,19 @@ void Gameplay::Level::OnUpdate(float dt)
 	// normal shot collision with ammo cache
 	for (auto weaponit = m_player.GetLoadout().GetNormalShots().begin(); weaponit != m_player.GetLoadout().GetNormalShots().end(); ++weaponit)
 	{
-		if ((*weaponit)->GetIsActive() && m_ammoCache)
+		if ((*weaponit)->GetIsActive() && m_ammocache)
 		{
-			if (!m_ammoCache->IsOutofBounds())
+			if (!m_ammocache->IsOutofBounds())
 			{
 				float weaponradius = (*weaponit)->GetRadius() * (*weaponit)->GetTransform().m_scalar;
-				float ammocacheradius = m_ammoCache->GetRadius() * m_ammoCache->GetTransform().m_scalar;
+				float ammocacheradius = m_ammocache->GetRadius() * m_ammocache->GetTransform().m_scalar;
 				if (Engine::CollisionDetection::CheckCollision((*weaponit)->GetPosition(),
-					m_ammoCache->GetPosition(),
+					m_ammocache->GetPosition(),
 					weaponradius,
 					ammocacheradius))
 				{
 					std::println("ammo cache hit");
-					m_ammoCache = nullptr;
+					m_ammocache = nullptr;
 				}
 			}
 
@@ -229,9 +228,9 @@ void Gameplay::Level::OnRender()
 	for (auto& powerrshot : m_player.GetLoadout().GetPowerShots())
 		if (powerrshot->GetIsActive())
 			powerrshot->OnRender();
-	/*if (m_ammoCache)
-		m_ammoCache->OnRender();
-	*/
+	if (m_ammocache)
+		m_ammocache->OnRender();
+
 }
 
 void Gameplay::Level::TestDegreeSampling()

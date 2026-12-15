@@ -168,6 +168,8 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="src\Shaders\AmmoCacheColor.frag" />
+    <None Include="src\Shaders\AmmoCacheColor.vert" />
     <None Include="src\Shaders\BackgroundTexture.frag" />
     <None Include="src\Shaders\BackgroundTexture.vert" />
     <None Include="src\Shaders\EnemyColor.frag" />
