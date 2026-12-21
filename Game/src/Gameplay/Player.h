@@ -5,7 +5,7 @@
 #include "glm/gtc/constants.hpp"
 #include "Loadout.h"
 #include "Entity/Primitives.h"
-#include "Renderer/RendererFrontend.h"
+#include "Renderer/OpenGLRendererFrontend.h"
 
 
 struct GLFWwindow;

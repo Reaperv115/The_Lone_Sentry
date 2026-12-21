@@ -15,7 +15,7 @@ namespace Graphics
 	class OpenGLBackend : public GraphicsBackend
 	{
 	public:
-		bool OnInitialize(const Engine::GameWindowSettings& windowsettings) override;
+		bool OnInitialize() override;
 		FrameStatus BeginFrame() override;
 		bool EndFrame() override;
 

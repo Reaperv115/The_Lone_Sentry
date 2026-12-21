@@ -2,15 +2,14 @@
 #include "OpenGLBackend.h"
 
 
-bool Graphics::OpenGLBackend::OnInitialize(const Engine::GameWindowSettings& windowsettings)
+bool Graphics::OpenGLBackend::OnInitialize()
 {
 
 
-	m_windowWidth = windowsettings.m_width;
-	m_windowHeight = windowsettings.m_height;
-	m_windowTitle = windowsettings.m_title;
+	m_windowWidth = Engine::GameWindowSettings::GetWidth();
+	m_windowHeight = Engine::GameWindowSettings::GetHeight();
+	m_windowTitle = Engine::GameWindowSettings::GetTitle();
 
-	//m_window = window;
 	if (!glfwInit())
 	{
 		std::println("Failed to initialize GLFW");

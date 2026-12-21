@@ -12,6 +12,7 @@ struct GLFWwindow;
 
 namespace Gameplay
 {
+
 	class Level
 	{
 	public:
@@ -35,7 +36,7 @@ namespace Gameplay
 		Engine::Background m_background;
 
 		float m_enemyspawnTimer, m_enemyspawntimerMax = 3.5f;
-		float m_ammocacheTimer, m_ammocachetimerMax = 3.0f;
+		float m_ammocacheTimer, m_ammocachetimerMax = 10.0f;
 	};
 }
 

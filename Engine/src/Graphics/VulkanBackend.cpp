@@ -1,8 +1,65 @@
 #include "gepch.h"
 #include "VulkanBackend.h"
 
-bool Graphics::VulkanBackend::OnInitialize(const Engine::GameWindowSettings& windowsettings)
+
+
+const char* GetDebugSeverity(VkDebugUtilsMessageSeverityFlagBitsEXT severity)
 {
+	switch (severity)
+	{
+	case VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT:
+		return "VERBOSE";
+	case VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT:
+		return "INFO";
+	case VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT:
+		return "WARNING";
+	case VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT:
+		return "ERROR";
+	default:
+		return "UNKNOWN";
+	}
+}
+
+const char* GetDebugType(VkDebugUtilsMessageTypeFlagsEXT type)
+{
+	switch (type)
+	{
+	case VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT:
+		return "GENERAL";
+	case VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT:
+		return "VALIDATION";
+	case VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT:
+		return "PERFORMANCE";
+	case VK_DEBUG_UTILS_MESSAGE_TYPE_DEVICE_ADDRESS_BINDING_BIT_EXT:
+		return "DEVICE_ADDRESS_BINDING";
+	default:
+		return "UNKNOWN";
+	}
+}
+
+static VKAPI_ATTR VkBool32 VKAPI_CALL DebugCallback(
+	VkDebugUtilsMessageSeverityFlagBitsEXT severity,
+	VkDebugUtilsMessageTypeFlagsEXT type,
+	const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData,
+	void* pUserData)
+{
+	printf("Debug callback: %s\n", pCallbackData->pMessage);
+	printf("Severity %s\n", GetDebugSeverity(severity));
+	printf("Type%s\n", GetDebugType(type));
+	printf("Objects");
+
+	for (uint32_t i = 0; i < pCallbackData->objectCount; i++)
+	{
+		printf("%llx ", pCallbackData->pObjects[i].objectHandle);
+	}
+
+	return VK_FALSE;
+}
+
+bool Graphics::VulkanBackend::OnInitialize()
+{
+	CreateVulkanInstance();
+	CreateDebugCallback();
 	return true;
 }
 
@@ -47,14 +104,48 @@ bool Graphics::VulkanBackend::CreateVulkanInstance()
 		.ppEnabledExtensionNames = extensions.data()
 	};
 
-	VkResult result = vkCreateInstance(&CreateInfo, nullptr, &m_vkinstance);
+	
+	vkCreateInstance(&CreateInfo, nullptr, &m_vkinstance);
 	std::println("Vulkan instance created successfully");
 	return true;
 }
+
+void Graphics::VulkanBackend::CreateDebugCallback()
+{
+	VkDebugUtilsMessengerCreateInfoEXT MessengerCreateInfo =
+	{
+		.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT,
+		.pNext = NULL,
+		.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT |
+						VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT |
+						VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
+		VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
+		.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
+		VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT |
+		VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT,
+		.pfnUserCallback = &DebugCallback,
+		.pUserData = NULL
+	};
+
+	PFN_vkCreateDebugUtilsMessengerEXT vkdebugutilsmessenger = VK_NULL_HANDLE;
+	vkdebugutilsmessenger = (PFN_vkCreateDebugUtilsMessengerEXT)vkGetInstanceProcAddr(m_vkinstance, "vkCreateDebugUtilsMessengerEXT");
+	if (!vkdebugutilsmessenger)
+	{
+		std::println("Failed to create debug utils messenger");
+	}
+
+	VkResult result = vkdebugutilsmessenger(m_vkinstance, &MessengerCreateInfo, NULL, &m_debugmessenger);
+}
+
+
 
 bool Graphics::VulkanBackend::ShouldWindowClose() const
 {
 	return true;
 }
+
+
+
+
 
 GLFWwindow* Graphics::VulkanBackend::m_window;

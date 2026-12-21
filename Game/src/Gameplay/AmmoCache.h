@@ -5,9 +5,12 @@
 #include "Entity/Entity.h"
 #include "Entity/Primitives.h"
 #include "Renderer/RendererFrontend.h"
+#include "Renderer/OpenGLRendererFrontend.h"
+#include "GameWindowSettings.h"
 
 namespace Gameplay
 {
+
 	class AmmoCache : public Primitives::Square, public Engine::Entity
 	{
 	public:
@@ -24,12 +27,16 @@ namespace Gameplay
 		glm::vec3& GetPosition() { return m_transform.m_position; }
 		Transform::Transform& GetTransform() { return m_transform; }
 		bool IsOutofBounds() const { return m_outofBounds; }
+		bool GotShot() { m_gotshot = true; }
+		bool DidGetShot() { return m_gotshot; }
 
+		void Reset();
 	private:
 		glm::vec3 m_direction;
 		glm::vec3 m_target;
 
 		bool m_outofBounds = false;
+		bool m_gotshot = false;
 
 		int m_posbounds = 5, m_negbounds = -5;
 		float m_speed = 2.0f;

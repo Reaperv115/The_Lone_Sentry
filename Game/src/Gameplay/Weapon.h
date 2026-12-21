@@ -4,6 +4,7 @@
 #include "Entity/Entity.h"
 #include "Entity/Primitives.h"
 #include "Renderer/RendererFrontend.h"
+#include "Renderer/OpenGLRendererFrontend.h"
 
 namespace Gameplay
 

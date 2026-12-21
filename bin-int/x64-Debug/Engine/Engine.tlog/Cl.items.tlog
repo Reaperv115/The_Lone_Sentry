@@ -1,9 +1,11 @@
 C:\Dev\Game_Engine\Engine\src\Background\Background.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\Background.obj
+C:\Dev\Game_Engine\Engine\src\GameWindowSettings.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\GameWindowSettings.obj
 C:\Dev\Game_Engine\Engine\src\Graphics\GraphicsBackend.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\GraphicsBackend.obj
 C:\Dev\Game_Engine\Engine\src\Graphics\VulkanBackend.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\VulkanBackend.obj
 C:\Dev\Game_Engine\Engine\src\Input\Input.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\Input.obj
 C:\Dev\Game_Engine\Engine\src\Buffers\ConstantBuffer.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\ConstantBuffer.obj
 C:\Dev\Game_Engine\Engine\src\Renderer\OpenGLRendererBackend.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\OpenGLRendererBackend.obj
+C:\Dev\Game_Engine\Engine\src\Renderer\OpenGLRendererFrontend.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\OpenGLRendererFrontend.obj
 C:\Dev\Game_Engine\Engine\src\Renderer\RendererFrontend.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\RendererFrontend.obj
 C:\Dev\Game_Engine\Engine\src\Shaders\Shader.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\Shader.obj
 C:\Dev\Game_Engine\Engine\src\Camera\Camera.cpp;C:\Dev\Game_Engine\bin-int\x64-Debug\Engine\Camera.obj

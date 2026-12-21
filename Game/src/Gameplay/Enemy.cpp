@@ -25,7 +25,7 @@ void Gameplay::Enemy::OnInit()
 {
 	int posbounds = 6, negbounds = -6;
 	m_transform.m_scalar = 1.0f;
-	std::uniform_int_distribution<int> dist(negbounds, posbounds);
+	std::uniform_int_distribution<int> dist(Engine::GameWindowSettings::GetLeft(), Engine::GameWindowSettings::GetRight());
 	int x = dist(rng);
 	int y;
 	if (x == negbounds || x == posbounds)
@@ -34,7 +34,7 @@ void Gameplay::Enemy::OnInit()
 	}
 	else
 	{
-		std::uniform_int_distribution<int> dist2(-4, 4);
+		std::uniform_int_distribution<int> dist2(Engine::GameWindowSettings::GetBottom(), Engine::GameWindowSettings::GetTop());
 		y = dist2(rng);
 	}
 	m_transform.m_position = glm::vec3(x, y, 0);
@@ -76,5 +76,5 @@ void Gameplay::Enemy::OnUpdate(float dt)
 
 void Gameplay::Enemy::OnRender()
 {
-	Renderer::RendererFrontend::DrawEnemyTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
+	Renderer::OpenGLRendererFrontend::DrawStaticEnemyTriangle(m_transform.m_position, m_transform.m_rotationAngle, m_transform.m_scalar);
 }

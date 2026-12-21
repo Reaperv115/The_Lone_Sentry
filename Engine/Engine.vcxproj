@@ -149,6 +149,7 @@
     <ClInclude Include="src\Buffers\ConstantBuffer.h" />
     <ClInclude Include="src\Renderer\GraphicsRendererBackend.h" />
     <ClInclude Include="src\Renderer\OpenGLRendererBackend.h" />
+    <ClInclude Include="src\Renderer\OpenGLRendererFrontend.h" />
     <ClInclude Include="src\Renderer\RendererFrontend.h" />
     <ClInclude Include="src\Shaders\Shader.h" />
     <ClInclude Include="src\Camera\Camera.h" />
@@ -176,11 +177,13 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Background\Background.cpp" />
+    <ClCompile Include="src\GameWindowSettings.cpp" />
     <ClCompile Include="src\Graphics\GraphicsBackend.cpp" />
     <ClCompile Include="src\Graphics\VulkanBackend.cpp" />
     <ClCompile Include="src\Input\Input.cpp" />
     <ClCompile Include="src\Buffers\ConstantBuffer.cpp" />
     <ClCompile Include="src\Renderer\OpenGLRendererBackend.cpp" />
+    <ClCompile Include="src\Renderer\OpenGLRendererFrontend.cpp" />
     <ClCompile Include="src\Renderer\RendererFrontend.cpp" />
     <ClCompile Include="src\Shaders\Shader.cpp" />
     <ClCompile Include="src\Camera\Camera.cpp" />

@@ -11,7 +11,7 @@ static thread_local std::mt19937 rng([] {
 	}());
 
 Gameplay::Level::Level()
-	: m_enemyspawnTimer(m_enemyspawntimerMax), m_ammocacheTimer(3.0f)
+	: m_enemyspawnTimer(m_enemyspawntimerMax), m_ammocacheTimer(m_ammocachetimerMax)
 {
 
 }
@@ -36,8 +36,8 @@ void Gameplay::Level::OnInit(GLFWwindow* window)
 	enemy->OnInit(m_player.GetPosition());
 	m_enemies.push_back(std::move(enemy));
 
-	m_ammocache = Engine::CreateUnique<AmmoCache>();
-	m_ammocache->OnInit();
+	/*m_ammocache = Engine::CreateUnique<AmmoCache>();
+	m_ammocache->OnInit();*/
 }
 
 void Gameplay::Level::OnUpdate(float dt)
@@ -54,8 +54,25 @@ void Gameplay::Level::OnUpdate(float dt)
 		if (normalshot->GetIsActive())
 			normalshot->OnUpdate(dt);
 
+	std::println("AmmoCache Timer: {}", m_ammocacheTimer);
+
 	if (m_ammocache)
+	{
 		m_ammocache->OnUpdate(dt);
+		if (m_ammocache->IsOutofBounds())
+			m_ammocache = nullptr;
+	}
+	else
+		m_ammocacheTimer -= dt;
+
+
+	if (m_ammocacheTimer <= 0.0f)
+	{
+		m_ammocache = Engine::CreateUnique<AmmoCache>();
+		m_ammocache->OnInit();
+		m_ammocacheTimer = m_ammocachetimerMax;
+	}
+	
 
 
 	if (m_enemyspawnTimer <= 0.0f)
@@ -70,26 +87,7 @@ void Gameplay::Level::OnUpdate(float dt)
 		m_enemyspawnTimer -= dt;
 	}
 
-	/*if (m_ammocacheTimer <= 0.0f)
-	{
-		if (!m_ammoCache)
-		{
-			m_ammoCache = Engine::CreateUnique<AmmoCache>();
-		}
-		else if (!m_ammoCache->IsOutofBounds())
-		{
-			if (m_ammoCache->IsOutofBounds())
-			{
-				std::cout << m_ammocacheTimer << std::endl;
-				m_ammocacheTimer -= dt;
-				if (m_ammocacheTimer <= 0.0f)
-				{
-					m_ammoCache = Engine::CreateUnique<AmmoCache>();
-					m_ammocacheTimer = m_ammocachetimerMax;
-				}
-			}
-		}
-	}*/
+	
 
 	// check for collisions between player and enemies
 	for (auto it = m_enemies.begin(); it != m_enemies.end();)
@@ -160,7 +158,7 @@ void Gameplay::Level::OnUpdate(float dt)
 
 
 	// normal shot collision with enemies
-	/*for (auto enemyit = m_enemies.begin(); enemyit != m_enemies.end();)
+	for (auto enemyit = m_enemies.begin(); enemyit != m_enemies.end();)
 	{
 		bool erased = false;
 		for (auto weaponit = m_player.GetLoadout().GetNormalShots().begin(); weaponit != m_player.GetLoadout().GetNormalShots().end(); ++weaponit)
@@ -176,8 +174,8 @@ void Gameplay::Level::OnUpdate(float dt)
 					enemyradius))
 				{
 					std::println("enemy hit");
-					player.GetLoadout().NormalShotCollided();
-					enemyit = enemies.erase(enemyit);
+					m_player.GetLoadout().NormalShotCollided();
+					enemyit = m_enemies.erase(enemyit);
 					erased = true;
 					GameManager::GetInstance().IncrementScore();
 					break;
@@ -186,7 +184,7 @@ void Gameplay::Level::OnUpdate(float dt)
 		}
 		if (!erased)
 			++enemyit;
-	}*/
+	}
 
 
 	// normal shot collision with ammo cache

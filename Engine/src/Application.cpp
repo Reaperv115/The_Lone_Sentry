@@ -2,7 +2,7 @@
 #include "Application.h"
 
 Engine::Application::Application()
-	: m_isRunning(true), m_graphicsbackend(nullptr), m_gamewindow(nullptr), api(Graphics::RendererAPI::OpenGL)
+	: m_isRunning(true), m_graphicsbackend(nullptr), m_gamewindow(nullptr)
 {
 	
 }
@@ -12,34 +12,39 @@ Engine::Application::~Application()
 
 }
 
-void Engine::Application::OnInit(const Engine::GameWindowSettings& settings)
+void Engine::Application::OnInit(Renderer::RendererAPI api)
 {
-	if (api == Graphics::RendererAPI::Vulkan)
+	if (api == Renderer::RendererAPI::Vulkan)
+	{
 		if (!glfwVulkanSupported())
-		{
 			std::println("Vulkan not supported");
-			api = Graphics::RendererAPI::OpenGL;
+		else
+		{
+			m_graphicsbackend = CreateUnique<Graphics::VulkanBackend>();
 		}
+	}
 
-	if (api == Graphics::RendererAPI::OpenGL)
+	else
 	{
 
 		m_graphicsbackend = CreateUnique<Graphics::OpenGLBackend>();
-		if (!m_graphicsbackend->OnInitialize(settings))
+		if (!m_graphicsbackend->OnInitialize())
 		{
 			std::println("Failed to init graphics");
 			return;
 		}
 
+		m_graphicsrendererbackend = CreateUnique<Renderer::OpenGLRendererBackend>();
+		m_graphicsrendererbackend->OnInitialize();
+
+		m_rendererfrontend = CreateUnique<Renderer::OpenGLRendererFrontend>();
+		m_rendererfrontend->OnInitialize();
+
 		m_camera = CreateUnique<Camera>();
-		m_camera->OnInit(settings);
+		m_camera->OnInit();
 	}
 	
-	m_graphicsrendererbackend = CreateUnique<Renderer::OpenGLRendererBackend>();
-	m_graphicsrendererbackend->OnInitialize();
-
-	m_rendererfrontend = CreateUnique<Renderer::RendererFrontend>();
-	m_rendererfrontend->OnInitialize();
+	
 
 	// Initialize the game window
 	m_gamewindow = CreateUnique<GameWindow>();

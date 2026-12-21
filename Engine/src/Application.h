@@ -13,6 +13,15 @@
 #include "Camera/Camera.h"
 #include "Graphics/OpenGLContext.h"
 
+namespace Renderer
+{
+	enum RendererAPI
+	{
+		OpenGL,
+		Vulkan
+	};
+}
+
 namespace Engine
 {
 	class Application
@@ -21,7 +30,7 @@ namespace Engine
 		Application();
 		~Application();
 
-		void OnInit(const Engine::GameWindowSettings& settings);
+		void OnInit(Renderer::RendererAPI api);
 		void Run();
 		void OnEvent(Event& event);
 
@@ -34,7 +43,6 @@ namespace Engine
 		Unique<Renderer::GraphicsRendererBackend> m_graphicsrendererbackend;
 		Unique<Renderer::RendererFrontend> m_rendererfrontend;
 		Unique<GameWindow> m_gamewindow;
-		Graphics::RendererAPI api;
 	};
 }
 

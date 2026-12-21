@@ -9,9 +9,8 @@ namespace Engine
 	{
 	public:
 		Camera();
-		Camera(const GameWindowSettings& settings);
 
-		void OnInit(const GameWindowSettings& settings);
+		void OnInit();
 
 		static glm::mat4x4 GetProjectionViewModelMatrix(const glm::mat4x4 modelWorldmat);
 		glm::mat4x4 GetProjectionViewModelMatrixImpl(const glm::mat4x4 modelWorldmat);
@@ -32,7 +31,6 @@ namespace Engine
 		glm::mat4x4 m_viewMatrix, m_projectionMatrix;
 		float m_aspect;
 		glm::vec3 m_eyeposition;
-		const GameWindowSettings* m_settings;
 		static Camera* m_instance;
 	};
 }
